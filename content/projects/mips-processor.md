@@ -21,12 +21,22 @@ Those two often pulled against each other, since an optimization that saved cycl
 could easily stretch a critical path. Every change had to prove itself in both
 simulation and post-implementation timing on the FPGA.
 
+<figure class="diagram-figure">
+  <img src="/images/mips-processor/overall-architecture.png" alt="Overall architecture of the extended two-wide MIPS processor with decoupled LSU and shared physical register file" loading="lazy">
+  <figcaption><strong>Figure 1.</strong> Overall processor architecture (extended core): dual-fetch frontend with 8-entry BTB, 4-entry fetch queue, 32-entry RAT and 48-bit free bitmap, two-wide backend (Lane 0 full ISA + Lane 1 simple ALU), 48×32-bit shared PRF, and decoupled LSU/memory subsystem.</figcaption>
+</figure>
+
 ## Datapath and Memory Improvements
 
 **Single-cycle multiplication.** My first multiplier used a three-state FSM that
 stalled the pipeline for two to three cycles on every multiply. Mapping a 32×32
 multiplier directly onto DSP blocks (`(* use_dsp = "yes" *)`) eliminated that stall
 and saved roughly two cycles per multiply in the matrix and crypto benchmarks.
+
+<figure class="diagram-figure">
+  <img src="/images/mips-processor/multiply-pipeline.png" alt="Comparison between blocking multiplier FSM and registered DSP48 multiply datapath" loading="lazy">
+  <figcaption><strong>Figure 2.</strong> Replacing the blocking multi-cycle MDU state machine with a registered DSP48 multiply datapath and M-stage forwarding.</figcaption>
+</figure>
 
 **Load-to-store forwarding.** When a store immediately follows a word load and writes
 the loaded value back out, the store grabs data straight from the M-stage memory
@@ -48,6 +58,11 @@ replacement, a single-line bypass buffer, prefetching, and a stalled-instruction
 buffer. Indexing tag reads from a registered address keeps `next_pc` off the cache
 lookup critical path.
 
+<figure class="diagram-figure">
+  <img src="/images/mips-processor/icache-refill.png" alt="I-Cache fetch hit path and SRAM refill bypass register" loading="lazy">
+  <figcaption><strong>Figure 3.</strong> I-Cache hit and refill paths: current-PC parallel FF tag checks run alongside next-PC instruction RAM reads, while the refill bypass register forwards returning miss words without an extra cycle of wait.</figcaption>
+</figure>
+
 ## Overlapping Loads with Independent Instructions
 
 The off-chip asynchronous SRAM takes three cycles to read. In the original pipeline,
@@ -60,15 +75,21 @@ decode hits a true dependency or another structural hazard.
 
 Four pieces make this work:
 
-- A **32-bit register-busy scoreboard** marks a load's destination register on issue
-  and clears it once writeback completes.
+- A **register-busy scoreboard** marks a load's destination register on issue
+  and clears it once writeback completes (32-bit in the single-issue core, expanded
+  to 48 physical registers in the renamed core).
 - The **hazard unit** stalls in decode whenever an instruction reads a busy register.
   Because issue is still in order, younger instructions wait behind it.
-- A **two-entry request queue** feeds the SRAM controller back-to-back requests without
+- A **request queue** feeds the SRAM controller back-to-back requests without
   inserting a handshake bubble between transactions.
 - A **response FIFO** carries `{valid, rd, rdata}` straight to a register-file write
   port, while a store queue snoops incoming load addresses and forwards matching
   pending store data.
+
+<figure class="diagram-figure">
+  <img src="/images/mips-processor/decoupled-lsu.png" alt="Decoupled load-store unit architecture with load/store queues, busy scoreboard, and response tags" loading="lazy">
+  <figcaption><strong>Figure 4.</strong> Decoupled LSU subsystem (shown in the extended 48-PRF configuration): load and store queues decouple SRAM latency from the pipeline, while response tags wake up waiting dependents and clear scoreboard bits on writeback.</figcaption>
+</figure>
 
 Letting loads finish out of order with the rest of the pipeline introduced a couple of
 corner cases. To prevent write-after-write bugs, a younger instruction targeting a
@@ -100,6 +121,16 @@ meant cutting delay down to an 8 ns clock period.
 | Shared, mux-selected equality comparator | Improved WNS from −1.035 to −0.558 ns in that round |
 | Two-stage PC enable | Removed one logic level |
 | Splitting the PC into four 8-bit instances with replicated inverting LUTs | Reduced local routing congestion |
+
+<figure class="diagram-figure">
+  <img src="/images/mips-processor/icache-hit-path.svg" alt="I-Cache fully parallel 32-way tag comparison and 32:1 index mux hit evaluation" loading="lazy">
+  <figcaption><strong>Figure 5.</strong> Moving I-Cache tag and valid arrays into flip-flops with 32 parallel comparators per way removes the 23-bit comparison from the index-dependent critical path, leaving only a 1-bit 32:1 select.</figcaption>
+</figure>
+
+<figure class="diagram-figure">
+  <img src="/images/mips-processor/icache-critical-path.svg" alt="I-Cache fetch critical path reduction from 12-13 logic levels to 8 levels and timing closure at 117.65 MHz" loading="lazy">
+  <figcaption><strong>Figure 6.</strong> Critical-path reduction from 12–13 logic levels down to 8 levels, followed by deterministic timing closure at 117.65 MHz once remaining slack became routing-dominated.</figcaption>
+</figure>
 
 After three rounds at 125 MHz, WNS plateaued at **−0.342 ns**, with routing accounting
 for **69–83%** of the delay on the failing paths. At that point, trimming more logic
@@ -137,10 +168,20 @@ physical slots and can be tracked independently while in flight. On its own, ren
 didn't speed up execution since issue remained in order. It mainly served as the
 foundation for dual-issue.
 
+<figure class="diagram-figure">
+  <img src="/images/mips-processor/register-renaming.png" alt="Register renaming datapath using 32-entry RAT, 48-bit free bitmap, and 48-entry shared physical register file" loading="lazy">
+  <figcaption><strong>Figure 7.</strong> Register renaming datapath: source mappings are read from the 32-entry RAT before destination allocation from the 48-bit free bitmap, and old physical registers are freed on writeback or load response.</figcaption>
+</figure>
+
 **Two-wide issue.** A **four-entry fetch queue** pairs adjacent instructions whenever
 they are independent and the second fits slot 1. Slot 0 handles the full ISA, while
 slot 1 takes plain ALU operations (no loads, stores, branches, multiply, or divide).
 The physical register file uses four read ports and three write ports.
+
+<figure class="diagram-figure">
+  <img src="/images/mips-processor/dual-issue.png" alt="Two-wide in-order issue pipeline with Lane 0 full ISA, Lane 1 simple ALU, shared PRF, and LSU" loading="lazy">
+  <figcaption><strong>Figure 8.</strong> Two-wide in-order issue pipeline: the fetch queue head pairs with an independent simple ALU instruction across Lane 0 and Lane 1, sharing the 4R/3W physical register file and single-port LSU.</figcaption>
+</figure>
 
 Branches still resolve in decode, with delay-slot logic handling all three cases:
 paired with the branch, sitting in the fetch queue, or not fetched yet. During
@@ -154,6 +195,11 @@ bubbles. Adding a **load fast path** (submitting the SRAM request in the issue c
 and an **eight-entry direct-mapped BTB** (checked at D-stage branch resolution) cut
 another **12.6% off MATRIX** and **14.9% off STREAM**.
 
+<figure class="diagram-figure">
+  <img src="/images/mips-processor/btb-fetch.png" alt="Eight-entry direct-mapped branch target buffer with decode-stage verification and delay-slot handling" loading="lazy">
+  <figcaption><strong>Figure 9.</strong> Eight-entry BTB integrated into fetch to eliminate loop-branch bubbles, verified in decode with flush/redirect logic that preserves the MIPS delay slot.</figcaption>
+</figure>
+
 ### Cycle-Level Results
 
 The table below compares **the same RTL with dual-issue toggled on and off** (measured
@@ -166,6 +212,11 @@ on a later testbench, separate from the earlier LSU measurements):
 | 16×16 matrix multiplication, 4,096 MACs | 17.22 cycles/MAC | **13.03 cycles/MAC** | **24.3%** |
 | Pointer chase, 8 dependent loads | 7,030 cycles | **6,576 cycles** | **6.5%** |
 | Pure-ALU counted loop | 1,147 cycles | **919 cycles** | **19.9%** |
+
+<figure class="diagram-figure">
+  <img src="/images/mips-processor/benchmark-progression.png" alt="Step-by-step simulation cycle reduction across LSU, Rename, 2-Wide, Fast Load, and BTB on STREAM and 16x16 matrix multiply" loading="lazy">
+  <figcaption><strong>Figure 10.</strong> Step-by-step simulation cycle progression: STREAM drops 46.4% from the pre-extension baseline (2,697 → 1,445 cycles), and 16×16 matrix multiplication drops 28.5% from the rename baseline (74,633 → 53,375 cycles).</figcaption>
+</figure>
 
 As expected, the speedup tracks how much independent work sits in the instruction
 stream: a dependent pointer chase gives few pairing opportunities, whereas streaming
