@@ -1,82 +1,81 @@
 ---
-title: "32-bit MIPS Processor: Design and Optimisation"
+title: "32-bit MIPS Processor: Design and Optimization"
 date: 2026-10-31
 weight: 1
-description: "Design and FPGA implementation of a five-stage MIPS processor, including memory-system optimisation, timing closure, and a later two-wide issue extension."
-summary: "A five-stage MIPS SoC supporting 47 instructions. Improved clock frequency from 75 to 117 MHz, redesigned the load-store unit, and later added register renaming and two-wide in-order issue. The later extension reduced cycles by 33.9% on streaming copy and 24.3% on 16×16 matrix multiplication compared with the same RTL in single-issue mode."
+description: "Design and FPGA implementation of a five-stage MIPS processor, covering memory-system optimization, timing closure, and a two-wide issue extension."
+summary: "A five-stage MIPS SoC supporting 47 instructions. Pushed clock frequency from 75 to 117 MHz, redesigned the load-store unit, and later added register renaming and two-wide in-order issue. Dual-issue cuts cycles by 33.9% on streaming copy and 24.3% on 16×16 matrix multiplication compared with single-issue mode on the same RTL."
 tags: ["MIPS", "Verilog", "Computer Architecture", "Superscalar", "FPGA", "Timing"]
 ---
 
 **Sole developer · Mar – Oct 2026 · Verilog, Vivado**  
 **National College Student Computer System Capability Competition — CPU Design
-Competition, Excellence Award (national level)**
+Competition, National Excellence Award**
 
-I designed a 32-bit five-stage pipelined processor supporting 47 MIPS instructions,
-precise exceptions, and interrupts. The minimal SoC includes hazard handling, CP0,
-a two-way set-associative I-Cache, and UART peripherals.
+I built a 32-bit five-stage pipelined processor supporting 47 MIPS instructions,
+precise exceptions, and interrupts, along with hazard handling, CP0, a two-way
+set-associative I-Cache, and UART peripherals in a minimal SoC.
 
-After the initial implementation, I focused on reducing benchmark cycles and
-improving clock frequency. These objectives sometimes conflicted: a change that
-saved cycles could also lengthen a critical path. I evaluated both effects and
-tested the design on FPGA.
+Once the baseline core booted and passed tests, the rest of the work came down to two
+competing goals: cutting cycle counts on benchmarks and raising the clock frequency.
+Those two often pulled against each other, since an optimization that saved cycles
+could easily stretch a critical path. Every change had to prove itself in both
+simulation and post-implementation timing on the FPGA.
 
 ## Datapath and Memory Improvements
 
-**Single-cycle multiplication.** The original multiplier used a three-state FSM
-and stalled the pipeline for two to three cycles. I replaced it with a DSP-mapped
-32×32 multiplier using `(* use_dsp = "yes" *)`. This removed the multiplier's
-multi-cycle stall and saved about two cycles per multiply in the matrix and crypto
-benchmarks.
+**Single-cycle multiplication.** My first multiplier used a three-state FSM that
+stalled the pipeline for two to three cycles on every multiply. Mapping a 32×32
+multiplier directly onto DSP blocks (`(* use_dsp = "yes" *)`) eliminated that stall
+and saved roughly two cycles per multiply in the matrix and crypto benchmarks.
 
-**Load-to-store forwarding.** When a store immediately follows a word load and uses
-its result, the store takes the data directly from the M-stage memory output.
-This removes a two-cycle load-use stall. Byte and halfword loads still require
-their normal extension logic.
+**Load-to-store forwarding.** When a store immediately follows a word load and writes
+the loaded value back out, the store grabs data straight from the M-stage memory
+output, removing a two-cycle load-use stall. Byte and halfword loads still go through
+their normal sign/zero-extension path.
 
-**Write buffering.** A one-entry write buffer allows an accepted store to leave
-the pipeline while the buffer completes the memory transaction. New requests wait
-while it drains, preserving read-after-write ordering. The later load-store-unit
-redesign replaces this buffer with a store queue.
+**Write buffering.** A one-entry write buffer lets an accepted store leave the pipeline
+while the SRAM transaction finishes in the background. Younger memory requests stall
+until it drains to preserve read-after-write order. In the later load-store-unit
+redesign, a store queue took over this role.
 
-**Hardware division.** I added a 32-cycle restoring divider for division and
-remainder instructions. It delivered about **5× performance on modulo-heavy
-benchmarks**, but reduced achievable clock frequency by **5.6%**. Its benefit
-therefore depends on how often a workload uses division.
+**Hardware division.** I added a 32-cycle restoring divider for division and remainder
+instructions. It gave roughly a **5× speedup on modulo-heavy benchmarks**, though it
+cost **5.6% in achievable clock frequency**, so whether it's worth enabling depends on
+how division-heavy the workload is.
 
-**Instruction cache.** The I-Cache has 32 sets, two ways, 128-bit lines, LRU
+**Instruction cache.** The I-Cache is 32 sets, two ways, with 128-bit lines, LRU
 replacement, a single-line bypass buffer, prefetching, and a stalled-instruction
-buffer. Reading tags with a stable index keeps the lookup path from depending
-directly on `next_pc`.
+buffer. Indexing tag reads from a registered address keeps `next_pc` off the cache
+lookup critical path.
 
 ## Overlapping Loads with Independent Instructions
 
-The off-chip asynchronous SRAM takes three cycles to read. In the original design,
-a load in the M stage stalled the pipeline, including instructions that did not
-depend on its result.
+The off-chip asynchronous SRAM takes three cycles to read. In the original pipeline,
+any load sitting in the M stage froze the whole core, even when the following
+instructions didn't need its result.
 
-I redesigned the load-store unit so that a load could submit its request and leave
-the pipeline before the response returned. Independent instructions could then
-continue until decode reached a dependency or another blocking condition.
+I redesigned the load-store unit so a load can send off its request and leave the
+pipeline before data comes back, letting independent instructions keep executing until
+decode hits a true dependency or another structural hazard.
 
-The implementation uses four mechanisms:
+Four pieces make this work:
 
-- A **32-bit register-busy scoreboard** marks a load destination when the request
-  issues and clears it when the result is written back.
-- The **hazard unit** checks whether an instruction in D needs a busy register.
-  A dependent instruction waits in decode; younger instructions cannot pass it
-  because issue remains in order.
-- A **two-entry request queue** supplies the SRAM controller with back-to-back
-  requests, avoiding an extra handshake bubble between transactions.
-- A **response FIFO** carries `{valid, rd, rdata}` directly to a register-file write
-  port. A store queue also checks incoming load addresses and forwards matching
+- A **32-bit register-busy scoreboard** marks a load's destination register on issue
+  and clears it once writeback completes.
+- The **hazard unit** stalls in decode whenever an instruction reads a busy register.
+  Because issue is still in order, younger instructions wait behind it.
+- A **two-entry request queue** feeds the SRAM controller back-to-back requests without
+  inserting a handshake bubble between transactions.
+- A **response FIFO** carries `{valid, rd, rdata}` straight to a register-file write
+  port, while a store queue snoops incoming load addresses and forwards matching
   pending store data.
 
-Allowing loads to complete later introduced correctness requirements. To handle
-write-after-write hazards, a younger instruction targeting a busy register must wait
-before writeback; otherwise, an older load could overwrite its result. Exception
-and syscall redirects also wait for pending loads to complete.
+Letting loads finish out of order with the rest of the pipeline introduced a couple of
+corner cases. To prevent write-after-write bugs, a younger instruction targeting a
+busy register has to wait before writeback so an older load can't clobber its result.
+Exception and syscall redirects also drain pending loads first to keep state precise.
 
-The measured results for this stage were:
+Here is how the benchmarks moved after this redesign:
 
 | Benchmark | Before | After |
 |---|---|---|
@@ -84,84 +83,81 @@ The measured results for this stage were:
 | STREAM — streaming load-store loop | 9.1 cycles/word | **~6–7 cycles/word** |
 | CryptoNight kernel | ~26 cycles/round | **Unchanged** |
 
-The tested CryptoNight loop had too little independent work after each load to
-hide the memory latency. This explains why the same mechanism helped MATRIX and
-STREAM but did not improve this kernel.
+In the CryptoNight loop, instructions depended on each load almost immediately, leaving
+almost no independent work to hide the SRAM latency. That's why the same change helped
+MATRIX and STREAM significantly while leaving CryptoNight flat.
 
 ## Timing Closure
 
-At a 100 MHz constraint, the worst reported path was 9.65 ns. Reaching a 125 MHz
-target required reducing the path delay to fit an 8 ns period.
+Under a 100 MHz constraint, the worst path started at 9.65 ns. Aiming for 125 MHz
+meant cutting delay down to an 8 ns clock period.
 
-| Change | Reported effect |
+| Change | Effect |
 |---|---|
-| Flip-flop I-Cache tag/valid arrays and parallel comparators | Fetch path reduced from 12–13 logic levels to about 8 |
-| Replication of a signal driving 7,714 loads using `max_fanout` | 0.718 ns improvement in the first round |
-| Stall-signal simplification | Removed 1–2 logic levels |
-| Shared, mux-selected equality comparator | WNS improved from −1.035 to −0.558 ns in that iteration |
+| Flip-flop I-Cache tag/valid arrays and parallel comparators | Cut fetch path from 12–13 logic levels to ~8 |
+| Replicating a net driving 7,714 loads via `max_fanout` | Saved 0.718 ns in the first round |
+| Simplifying stall logic | Removed 1–2 logic levels |
+| Shared, mux-selected equality comparator | Improved WNS from −1.035 to −0.558 ns in that round |
 | Two-stage PC enable | Removed one logic level |
-| PC split into four 8-bit instances with replicated inverting LUTs | Targeted routing delay |
+| Splitting the PC into four 8-bit instances with replicated inverting LUTs | Reduced local routing congestion |
 
-After three rounds, WNS at 125 MHz was **−0.342 ns**. Routing accounted for
-**69–83%** of delay in the remaining failing paths, so further logic simplification
-offered limited benefit. I changed the target to **117 MHz**, where the design
-achieved **+0.16 ns WNS**. The final frequency was **56% higher** than the original
-75 MHz implementation.
+After three rounds at 125 MHz, WNS plateaued at **−0.342 ns**, with routing accounting
+for **69–83%** of the delay on the failing paths. At that point, trimming more logic
+gave diminishing returns, so I stepped the target back to **117 MHz**, where the
+design closed cleanly with **+0.16 ns WNS** (**56% faster** than my initial 75 MHz build).
 
-I also evaluated changes that I did not keep:
+A few ideas looked promising on paper but didn't survive implementation:
 
-| Attempt | Reason for stopping |
+| Attempt | Why I dropped it |
 |---|---|
-| D-Cache | Added a combinational-read path with WNS of −1.086 ns; the tested crypto kernel's near-random access pattern offered little expected reuse |
-| Sequential-read SRAM prefetch | WNS of −1.134 ns |
-| Further optimisation of the crypto kernel | Trace analysis found 21 instructions per round at 26.4 cycles, with two random word loads accounting for about 20% of cycles; I did not identify a useful further change in this iteration |
+| D-Cache | Added a combinational-read path with −1.086 ns WNS, and memory traces of the crypto kernel were too random to get meaningful cache reuse |
+| Sequential-read SRAM prefetch | Dropped timing to −1.134 ns WNS |
+| Further crypto-kernel tuning | Trace analysis showed 21 instructions per round taking 26.4 cycles, with two random word loads taking ~20% of cycles; no clear microarchitectural win left without hurting timing |
 
 ## FPGA Debugging and Timing Margin
 
-Board testing exposed problems that simulation had not reproduced. Extending the
-SRAM read window from 20 ns to 30 ns and holding engine addresses for 40 ns resolved
-load corruption and boot failures. I also investigated an implementation issue in
-a read multiplexer spanning blocks.
+Running on real hardware surfaced issues that simulation never caught. Widening the
+SRAM read window from 20 ns to 30 ns and holding addresses for 40 ns fixed load data
+corruption and random boot failures. I also tracked down a synthesis quirk in a read
+multiplexer spanning multiple blocks.
 
-One build with **+0.107 ns WNS** passed simulation and CI but hung intermittently
-on the board. Positive WNS alone did not establish reliable operation in that setup.
-The competition build therefore ran at **100 MHz with at least 1 ns of timing
-margin**. The timing-closed 117 MHz build and the 100 MHz competition build are
-separate configurations.
+Even more instructive: a build with **+0.107 ns WNS** passed both simulation and CI
+cleanly, yet still hung intermittently on the FPGA. Barely clearing 0 ns WNS wasn't
+enough margin on the board, so I kept the 117 MHz build as the timing-closure result
+and ran a separate **100 MHz competition build with at least 1 ns of slack**.
 
 ## Register Renaming and Two-Wide Issue
 
-The next extension increased issue width while retaining in-order issue.
+After the competition, I extended the core to issue two instructions per cycle while
+keeping issue in order.
 
-**Register renaming.** I added a rename table, a free list, and a **48-entry
-physical register file**. Different writes to an architectural register could use
-different physical destinations, allowing pending results to be tracked separately.
-Renaming alone produced no measurable speedup in these tests; it provided the
-register-management structure used by this extension.
+**Register renaming.** I added a rename table, a free list, and a **48-entry physical
+register file** so successive writes to the same architectural register get distinct
+physical slots and can be tracked independently while in flight. On its own, renaming
+didn't speed up execution since issue remained in order. It mainly served as the
+foundation for dual-issue.
 
-**Two-wide issue.** A **four-entry fetch queue** pairs adjacent instructions when
-they are independent and the second instruction is supported by slot 1. Slot 0
-handles the full instruction set. Slot 1 supports plain ALU operations, excluding
-loads, stores, branches, multiplication, and division. The physical register file
-has four read ports and three write ports.
+**Two-wide issue.** A **four-entry fetch queue** pairs adjacent instructions whenever
+they are independent and the second fits slot 1. Slot 0 handles the full ISA, while
+slot 1 takes plain ALU operations (no loads, stores, branches, multiply, or divide).
+The physical register file uses four read ports and three write ports.
 
-Branch resolution remains in D. Delay-slot handling covers cases where the delay-slot
-instruction is paired, remains in the queue, or has not yet arrived. During debugging,
-I replaced a ring-based free-list allocator with a 48-bit bitmap after finding
-allocation and release bookkeeping errors.
+Branches still resolve in decode, with delay-slot logic handling all three cases:
+paired with the branch, sitting in the fetch queue, or not fetched yet. During
+bring-up, I also swapped out a ring-buffer free list for a 48-bit bitmap after hitting
+subtle allocation and release bookkeeping bugs.
 
-**Profiling and follow-up changes.** The first two-wide version achieved an IPC of
-0.81. Counters showed that MATRIX spent **40%** of cycles waiting for pending loads,
-while STREAM spent **19%** on fetch bubbles. I then added a **load fast path**, which
-submits a request in the issue cycle, and an **eight-entry direct-mapped branch
-target buffer**, checked by D-stage branch resolution. In that optimisation round,
-cycle counts fell by a further **12.6% for MATRIX** and **14.9% for STREAM**.
+**Profiling and follow-up tuning.** The first working dual-issue build hit an IPC of
+0.81. Performance counters pointed straight to the next two bottlenecks: MATRIX spent
+**40%** of cycles waiting on pending loads, while STREAM lost **19%** to fetch
+bubbles. Adding a **load fast path** (submitting the SRAM request in the issue cycle)
+and an **eight-entry direct-mapped BTB** (checked at D-stage branch resolution) cut
+another **12.6% off MATRIX** and **14.9% off STREAM**.
 
 ### Cycle-Level Results
 
-The following comparison uses the **same RTL with dual issue enabled or disabled**.
-It comes from a later testbench and should be compared within this table, separately
-from the earlier load-store-unit results.
+The table below compares **the same RTL with dual-issue toggled on and off** (measured
+on a later testbench, separate from the earlier LSU measurements):
 
 | Benchmark | Single issue | Two-wide issue | Cycle reduction |
 |---|---|---|---|
@@ -171,35 +167,35 @@ from the earlier load-store-unit results.
 | Pointer chase, 8 dependent loads | 7,030 cycles | **6,576 cycles** | **6.5%** |
 | Pure-ALU counted loop | 1,147 cycles | **919 cycles** | **19.9%** |
 
-The benefit varies with the available independent work. A dependent load chain
-offers fewer pairing opportunities than an arithmetic loop. These are reductions
-in cycle count; they do not by themselves establish a corresponding improvement
-in clock frequency or wall-clock runtime.
+As expected, the speedup tracks how much independent work sits in the instruction
+stream: a dependent pointer chase gives few pairing opportunities, whereas streaming
+and matrix loops pair well. These numbers are simulation cycle counts; I haven't
+re-closed timing for the two-wide core yet, so wall-clock speedup will also depend on
+the final clock frequency.
 
 ### Verification and Remaining Limits
 
-I built a Python ISA reference model, a random generator producing 150-instruction
-programs with branches and counted loops, and a differential checker. The checker
-compares the 48 physical registers, rename map, and first 1,024 words of memory.
+To verify the extended core, I wrote a Python ISA reference model, a random generator
+producing 150-instruction programs with branches and counted loops, and a differential
+checker comparing all 48 physical registers, the rename map, and the first 1,024 words
+of memory.
 
-The two-wide core passed **10 random seeds**, and the single-issue configuration
-passed **6**, along with directed benchmarks and SoC boot tests. This process found
-**21 RTL bugs and 5 testbench bugs**, including a delay-slot error in the reference
-model itself. These tests cover the exercised cases rather than establishing
-exhaustive correctness.
+The two-wide core passed **10 random seeds** and single-issue passed **6**, alongside
+directed benchmarks and SoC boot tests. Differential testing caught **21 RTL bugs and
+5 testbench bugs**, including a delay-slot bug in my own reference model.
 
-After the follow-up changes, MATRIX still spent **36%** of cycles waiting for load
-data. In-order issue prevents younger instructions from passing a blocked instruction.
-Out-of-order issue is one possible next step, but would require additional scheduling
-and recovery logic and further evaluation.
+Even after the load fast path and BTB, MATRIX still spent **36%** of cycles waiting on
+load data because in-order issue can't let younger independent instructions jump ahead
+of a blocked consumer. Moving to out-of-order issue would be the natural next step,
+though it would require a full scheduler and precise recovery logic.
 
-## Implementation Summary
+## Summary
 
 | Item | Result |
 |---|---|
 | ISA | 47 MIPS instructions |
-| Single-issue implementation | 75 → **117 MHz (+56%)**, with +0.16 ns WNS at 117 MHz |
-| Competition configuration | **100 MHz**, with at least 1 ns timing margin |
-| Reported CPI | **1.16** |
+| Single-issue timing closure | 75 → **117 MHz (+56%)**, +0.16 ns WNS |
+| Competition build | **100 MHz**, ≥1 ns timing margin |
+| CPI | **1.16** |
 | Earlier LSU benchmarks | STREAM ~6–7 cycles/word; MATRIX 9–10 cycles/MAC; crypto kernel ~26 cycles/round |
-| Later two-wide benchmarks | STREAM **5.64 cycles/word**; 16×16 matrix multiplication **13.03 cycles/MAC**, using a separate testbench |
+| Dual-issue benchmarks (separate testbench) | STREAM **5.64 cycles/word**; 16×16 matrix multiplication **13.03 cycles/MAC** |

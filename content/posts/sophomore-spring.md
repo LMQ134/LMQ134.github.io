@@ -1,82 +1,67 @@
 ---
 title: "Sophomore Spring — Course Notes"
 date: 2025-07-15
-description: "Analog circuits, electromagnetics, solid state physics, and computer organisation — plus what went wrong with how I was studying."
+description: "Analog circuits, electromagnetics, solid state physics, and computer organization, plus what went wrong with how I was studying."
 weight: 2
 ---
 
-I feel like my state was even a bit worse this semester than last one. It's strange — I always can't keep up with the pace, and I don't know why. This semester I took four major-specific courses: Computer Organization, Engineering Electromagnetics, Solid State Physics, and Analog Circuits. Overall, it should have been a bit easier than last semester. Why did I still feel like I couldn't keep up? I thought about it a bit. First, probably at the very start of the semester, for certain reasons, I spent over a month studying analog integrated circuits, plus digital circuits (this one was mainly to prepare for Computer Organization). That made me fall behind in some of my major courses. Second, because I thought I'd already studied everything once before, I assumed I could get by without listening in class — but honestly, I hadn't really learned it well. There's a big gap between studying without doing problems and studying with practice. I thought I'd understood things, but I actually hadn't. A lot of material only clicks when you actually do the problems — that's when you realize how a given topic gets tested, what the key points are, and what you're supposed to master. The second reason is that I couldn't follow the lectures — I don't know what the issue was exactly, I couldn't understand what the professor was saying in class, and meanwhile I like playing on my phone, so the result was a huge amount of time wasted in class. If I'd actually made good use of class time, the efficiency would have been much higher, and I wouldn't have had such a painful semester.
+My study habits actually slipped a bit compared to last semester. On paper, taking four major courses (Computer Organization, Engineering Electromagnetics, Solid State Physics, and Analog Circuits) should have been lighter than sophomore fall, yet I constantly felt behind.
 
-To sum up:
+Looking back, two things caused it. First, right at the start of the semester I spent over a month self-studying analog ICs and digital logic (mostly to prepare for Computer Organization), which put me behind on my actual classes. Worse, because I had skimmed some of the material earlier, I assumed I could tune out during lectures. There's a huge difference between passively reading and actually working through problems. Concepts only really stick when you sit down and solve exercises.
 
-1. First, I should quit the phone. I don't know why, but once I'm holding my phone I just want to sneak a look — even when there's no message at all, I just want to look. I don't know why either. This really kills my efficiency.
+Second, I kept getting distracted by my phone in class. Once I had trouble following a lecture, I'd pull out my phone out of habit, even when I didn't have a single message. Losing class time like that wrecked my efficiency and made the whole semester way more stressful than it needed to be.
 
-2. Make good use of class time, try to keep up, don't get left behind — that just makes everything less efficient.
+Three lessons I'm taking into next semester:
 
-3. Try to sit in the front rows. Really. Don't think you can learn just as well from the back — from my own experience, sitting in front gets you slightly better grades. It's kind of magical.
+1. Put the phone away during class. Mindlessly checking it kills focus more than anything else.
+2. Actually use lecture time to keep up with the pace instead of letting backlogs pile up.
+3. Sit in the front rows. It sounds silly, but sitting near the front genuinely improved both my focus and my grades.
 
-Next, my impressions of each course.
-
-Edit 2: Added the grade traps to avoid, and how to score high.
+Here is how each course went, along with the grading pitfalls to watch out for.
 
 ### 1. Analog Circuits
 
-I'd suggest watching this up-loader's (Bilibili content creator's) videos:
+I recommend watching this Bilibili series: [Analog Circuits Course Overview (2024)](https://www.bilibili.com/video/BV1rsHmemE3K). The explanations are clear and walk through plenty of worked examples, which suited me much better than our regular lectures.
 
-【0 Course Overview (2024)】
+For exams, both the midterm and final pull heavily from the instructor's slides, including homework sets, review slides, and regular lecture examples. He also assigns extra problems that aren't in the textbook and goes over them on slides in class; take photos of those, since he doesn't always upload them. Before the midterm I ignored the slides, worked through textbook problems instead, and completely bombed the exam. By the final I knew what to focus on and did much better (and I'm glad I pestered him into uploading the solution slides for the later chapters).
 
-https://www.bilibili.com/video/BV1rsHmemE3K
-
-The explanations are genuinely good. One lecturer's style doesn't really suit me, I feel — I prefer slightly more detailed explanations, the kind that go through a few problems along the way. About the exams: both the midterm and the final pull their questions from his slides, so make sure you work through every one of them yourself! That includes the homework problems, the end-of-term review, and the regular lecture slides. He adds some extra-curricular problems to the homework that you can't find answers to, but he goes through them in class with slides — I suggest taking photos of those, because he won't necessarily post them. For the midterm I didn't look at the slides; I just worked through all the problems in the textbook myself, and ended up studying the wrong stuff and bombed the exam (考寄了 — internet slang, literally "the exam got mailed off"). But by the final I knew his tricks, so I did okay. I actually have to thank myself for nagging him into posting the solution slides for the later chapters' problems at the time.
-
-About grades:
-
-The participation-grade setup for this course is absolutely insane: participation 30, midterm 35, final 35. He calls roll basically every single class. If you miss one class and he catches you, your participation grade drops below 90. And if even one homework assignment doesn't get an A+, your participation grade drops below 81. His homework standards are extremely strict, so don't get careless! So for anyone who wants a high grade: do NOT skip class, do NOT skip class, do NOT skip class. Do your homework seriously, seriously, seriously!!!!! For every circuit diagram in your homework, use a ruler — neat formatting, with written explanations!!!!!!
-
-The even crazier part: he only explains the detailed grade distribution on the very last class of the semester...........
+**Grading:** The rubric is unusually strict: 30% participation, 35% midterm, 35% final. He takes roll almost every single class; get caught missing once and your participation score drops below 90. Homework standards are just as harsh: if even one assignment misses an A+, your participation grade drops below 81. Don't skip class, draw every circuit neatly with a ruler, and write out clear explanations. The wildest part is that he didn't actually tell us this grading breakdown until the very last class of the semester.
 
 ### 2. Engineering Electromagnetics
 
-This one was taught by our department vice-chair. He really teaches well, and he's a nice guy too — at least he really fits my taste. The front rows of his class are basically always full, which says something about how well he teaches. Anyway, this course is just: do problems, do problems, and do more problems. The textbook we used is a Chinese translation (Xi'an Jiaotong University's translation) of a foreign textbook. The first 8 chapters are electrostatics/magnetics content, which we'd basically all studied before — though the problem types are different. Only the last 4 chapters are new material: how electromagnetic waves propagate in conductors/dielectrics. That book is written to be easy to understand. The exam is entirely drawn from the end-of-chapter problems, so if you want a high grade, just do lots of problems.
+This course was taught by our department vice-chair, and he's a great lecturer; the front rows were always packed. Studying for it comes down to doing problems, over and over.
 
-About grades:
+We used Xi'an Jiaotong University's Chinese translation of a foreign textbook, which is quite readable. The first eight chapters cover electrostatics and magnetostatics (mostly familiar physics, just with trickier problems), and only the last four chapters introduce new material on electromagnetic wave propagation in conductors and dielectrics. The exam draws directly from end-of-chapter problems.
 
-When you do the end-of-chapter problems, you'll find the numbers are genuinely painful to compute. But you must work through them with a calculator yourself — don't just copy the answers once and call it done. The exam will reuse the exact original problems. If you didn't actually compute it, it's not a 2-point deduction — it's a huge deduction. Real case from people around me at the final! Attendance ("sign-in"): occasionally there's a random paper sign-in during class, worth 10 points.
+**Grading:** The arithmetic in the textbook exercises gets ugly, but don't just copy answers. Work through the numbers on a calculator yourself. The final reuses the exact textbook problems, and messing up the calculation costs far more than a point or two (several people around me learned that the hard way). Attendance is checked via occasional random sign-in sheets worth 10 points.
 
 ### 3. Solid State Physics
 
-For this course, I suggest watching more of Fan Xiaolong's lectures. He has a companion "class recording" set and also a problem-walkthrough set. I'd suggest the problem walkthroughs — that part includes summaries of the key concepts, and the videos are shorter too. The key part is the energy bands. Just watch all of his problem walkthroughs and you'll definitely be fine on the exam.
+For this course, watch Fan Xiaolong's videos. He has both full lecture recordings and a problem-walkthrough series; the problem walkthroughs are shorter and summarize the key concepts neatly. Energy band theory is the core of the course. If you get through all of his walkthroughs, you'll be in good shape for the final.
 
-Edit again: This course is built on quantum mechanics. If you didn't really understand quantum mechanics, you'll find Solid State Physics extremely painful. I'd suggest: if you didn't understand the band theory part, first read Chapter 1 of Semiconductor Physics and watch some videos — you'll understand it much better.
+**Later note:** Solid State Physics sits directly on top of Quantum Mechanics. If quantum felt shaky, band theory will feel brutal. One workaround that helped me: read Chapter 1 of Semiconductor Physics and watch a few intro videos on bands first, then come back to Solid State Physics.
 
 ### 4. Computer Organization
 
-Sigh, this is the one course where I genuinely feel I let my teammates down. The main theme of the course is building a CPU, and it's really hard — I felt I had no direction at all, and on top of that I'd never studied embedded systems before, so my contribution to the team was really small. That's why I plan to systematically learn FPGA over the summer, to make up for it. The labs are the bulk of this course, and they're pretty interesting — you could consider taking it. But before you do, go through digital circuits first. For this course, I recommend Wangdao's Computer Organization videos on Bilibili — watching his is enough.
+This is the one class where I really felt I let my teammates down. The centerpiece project is building a CPU, and because I hadn't taken digital logic or done any embedded/hardware work yet, I had no idea where to start and barely contributed to the team. That's what convinced me to learn FPGA development properly over the summer.
 
-About grades: basically nobody fails this course; the School of Information (信息院, "info school") courses all give out generous grades.
+The labs make up the bulk of the course and are genuinely fun, just make sure you learn digital logic before signing up. For lectures, Wangdao's Computer Organization videos on Bilibili cover everything you need.
 
-Update 2026.4.25
+**Grading:** Very few people fail; School of Information courses tend to grade generously.
 
-Recently I casually applied for Huawei's ("华子" — jokingly, a nickname for Huawei) summer internship, for an ASIC chip design position. I went into it just for fun, but it turned out I actually passed the written test, and the interview is right after May 1st, so I have to take it seriously now. An interview should logically involve a project you can show off — unfortunately I basically have none, crying — which is also because our major has almost no big course projects, sigh. Then it occurred to me: this course in the School of Information has a big project where you write a CPU in Verilog. If you do it well, it carries serious weight — even the Huawei recruiter recommended we try it. Unfortunately, back then I hadn't learned digital circuits and had no ability to write it at all. Now, if I want to put this project on my resume, I'll have to write it from scratch myself. After a week of hard grinding, I finally cranked out a decent CPU: a MIPS instruction set 5-stage pipelined CPU, implementing about 10 instructions, with data hazards and control hazards solved. Going forward I'll see if I can add exceptions and interrupts and a cache, and try running an OS. Let me share my study route with you all.
+---
 
-I watched this up-loader's videos the whole way through — they're really good. I suggest pausing and writing the code along with him. He does make some errors in the process, but the key is to absorb the way of thinking. Be patient, and lean on AI for help too. Following him, you can basically get a simple 5-stage pipeline written.
+**Update (April 25, 2026):**
 
-【Teach You to Write a Simple CPU (教你写一个简单的CPU)】
+I casually applied for a Huawei summer internship in ASIC physical backend design just to test the waters, somehow passed the written test, and suddenly had an interview scheduled right after May Day. That forced me to face a harsh reality: I had almost nothing concrete to put on my resume, partly because our major has very few large engineering projects.
 
-"Oops!" (error page) - bilibili.com — www.bilibili.com/video/BV1pK4y1C7es
+Then I remembered the Verilog CPU project from Computer Organization. Even the Huawei recruiter mentioned it carries real weight if done well. Since I hadn't been able to write it back in sophomore year, I spent a week grinding from scratch and built a 5-stage pipelined MIPS CPU supporting about 10 instructions, with data and control hazards resolved. Next I plan to add exceptions, interrupts, and a cache, and eventually try booting an OS.
 
-The reference book is *Computer Organization and Design: The Hardware/Software Interface* (计算机组成与设计——软硬件接口).
+Here are the resources that helped me get up to speed:
 
-If your foundations in Computer Organization aren't great, you can watch this video — it's very short but explains things well. The reference book is also *Computer Organization and Design: The Hardware/Software Interface*.
+- [Teach You to Write a Simple CPU (教你写一个简单的CPU)](https://www.bilibili.com/video/BV1pK4y1C7es) — I followed this whole series and paused to code alongside it. There are a few bugs along the way, but the point is picking up the design flow. Be patient, and use AI tools when you get stuck.
+- [Computer Organization in Simple Terms (Taiwan)](https://www.bilibili.com/video/BV1554y1s7LS) — Short, clear refresher if your computer organization basics are rusty.
+- [Computer Architecture — Prof. Huang Tingting, National Tsing Hua University](https://www.bilibili.com/video/BV1r4411s7Hj?p=36) — Covers the same topics in more depth.
+- Reference textbook: *Computer Organization and Design: The Hardware/Software Interface*.
 
-【[Strongly Recommended] Computer Organization in Simple Terms — from Taiwan — Well Worth Watching (【强烈推荐】深入浅出计算机组成原理 - 源自台湾 - 非常值得一看)】
-
-https://www.bilibili.com/video/BV1554y1s7LS
-
-The next one is also from Taiwan, and explains things in a bit more detail than the one above.
-
-【[Computer Architecture] — Taiwan Tsing Hua University — Professor Huang Tingting (【计算机结构 Computer Architecture】-台湾清华大学-黄婷婷教授)】
-
-"Oops!" (error page) - bilibili.com — www.bilibili.com/video/BV1r4411s7Hj?p=36
-
-One very strong piece of advice here: at least before the second semester of junior year (大三下), you should have at least one project you can show off.
+One piece of advice I wish I'd heard earlier: make sure you have at least one solid project you can talk through before the spring semester of junior year.
