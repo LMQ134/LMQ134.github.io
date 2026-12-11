@@ -265,6 +265,29 @@
     font-weight: normal;
 }
 
+.post-content figure.diagram-figure {
+    margin: 1.5rem 0 1.8rem;
+    text-align: center;
+}
+
+.post-content figure.diagram-figure img {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.post-content figure.diagram-figure figcaption {
+    margin: 0.6rem 0 0;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--secondary);
+    line-height: 1.5;
+}
+
 .toc {
     margin: 0 2px 20px 2px;
     border: 1px solid var(--border);

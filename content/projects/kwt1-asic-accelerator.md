@@ -24,6 +24,11 @@ layer across 12 real KWT-1 layers. Offline per-layer power-of-two quantization w
 calibrated in Python and checked against 600 local validation audio clips, keeping
 worst-layer NRMSE down to **0.019653%**.
 
+<figure class="diagram-figure">
+  <img src="/images/kwt1-asic/soc-architecture.svg" alt="Top-level E203 RISC-V SoC and NICE32 accelerator architecture" loading="lazy">
+  <figcaption><strong>Figure 1.</strong> Top-level integration of NICE32 with the Hummingbird E203 RISC-V SoC, 32-bit System Bus, 512 KiB shared SRAM target, 128 KiB internal SRAM, and 32-lane INT16 PE array.</figcaption>
+</figure>
+
 ## Compute Core and On-Chip Memory
 
 A straightforward 4-lane baseline took **830,016 core cycles** per task. From there,
@@ -41,6 +46,27 @@ I iterated on data reuse, parallelism, and single-port SRAM banking:
   low address bits so compute reads take priority while incoming weights stream into
   idle banks, overlapping data movement with computation and bringing active core
   execution down to **52,680 cycles**.
+
+<figure class="diagram-figure">
+  <img src="/images/kwt1-asic/compute-dataflow.svg" alt="32-lane INT16 PE array and 4-row tiling dataflow" loading="lazy">
+  <figcaption><strong>Figure 2.</strong> Internal compute dataflow: each input activation broadcasts across 32 PEs while each 32-weight vector is reused over 4 consecutive rows using four 38-bit accumulators per PE.</figcaption>
+</figure>
+
+<figure class="diagram-figure">
+  <img src="/images/kwt1-asic/weight-groups.svg" alt="Weight matrix partitioning into 8 column groups W0 to W7 and corresponding output slices" loading="lazy">
+  <figcaption><strong>Figure 3.</strong> Partitioning of the 64×256 weight matrix into eight 4 KiB column groups (W0–W7). Each group sweeps all 99 rows in 4-row tiles before advancing to the next group.</figcaption>
+</figure>
+
+A key architectural choice was stopping weight reuse at 4 rows rather than stretching
+across all 99 rows. Extending reuse to 99 rows would shrink internal weight reads by
+25×, but would bloat live partial sums from **608 B** (easily held in local
+registers) to **~14.7 KiB** of SRAM read-modify-write traffic—while leaving external
+cold weight loads completely unchanged.
+
+<figure class="diagram-figure">
+  <img src="/images/kwt1-asic/reuse-tradeoff.svg" alt="Tradeoff comparison between 4-row interleaved reuse and full 99-row reuse" loading="lazy">
+  <figcaption><strong>Figure 4.</strong> 4-row interleaved reuse vs. full 99-row reuse: keeping live partial sums in 608 B of local registers avoids 14.7 KiB of partial-sum SRAM RMW traffic.</figcaption>
+</figure>
 
 ## Breaking the CPU MMIO Bottleneck with NICE DMA
 
@@ -85,6 +111,16 @@ Running full 12-layer VCS regressions with cold initial loads timed end to end g
 **274,603 cycles/task** (`546.24 task/s` at 150 MHz: 104,553 load cycles + 170,050
 NICE run cycles). A follow-up controller optimization cut 35,902 cycles down to
 **238,701 cycles/task** (**628.40 task/s**, +15.0%).
+
+<figure class="diagram-figure">
+  <img src="/images/kwt1-asic/task-schedule.svg" alt="Task execution pipeline and overlap across CPU load, DMA read, 32-lane PE compute, and DMA writeback" loading="lazy">
+  <figcaption><strong>Figure 5.</strong> End-to-end task schedule on the shared-SRAM system: CPU cold-loads tensors first, then NICE32 overlaps weight streaming (W1–W7) and output writeback (Y) with 32-lane PE execution.</figcaption>
+</figure>
+
+<figure class="diagram-figure">
+  <img src="/images/kwt1-asic/memory-traffic.svg" alt="Two-level memory hierarchy and 35,904 bus transaction ledger across shared and internal SRAM" loading="lazy">
+  <figcaption><strong>Figure 6.</strong> Two-level memory traffic ledger: every shared-SRAM transfer traverses E203's native 32-bit System Bus and ICB protocol (35,904 timed bus transactions, 143,616 B per task).</figcaption>
+</figure>
 
 ## SMIC 40 nm Synthesis and Power
 
