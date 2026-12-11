@@ -1,7 +1,7 @@
 ---
 title: "FPGA-Based Digital Security Sensor"
 date: 2026-08-15
-weight: 2
+weight: 4
 description: "An FPGA security subsystem that monitors clock glitches and voltage/temperature drift, with startup self-calibration and a hardware response path."
 summary: "2026 FMSH Cup national finalist entry. Combines ring-oscillator, delay-line, and pulse-width sensors with self-calibration, a watchdog, and hardware NMI/key-erasure outputs. Runs at 200 MHz using 1,382 LUTs, 2,006 FFs, and 0.223 W estimated power."
 tags: ["Hardware Security", "FPGA", "Verilog", "CDC", "APB", "Timing"]

@@ -6,7 +6,7 @@ description: "Mingquan Li's education, research interests, projects, awards, and
 
 ## Research Interests
 
-Computer architecture · AI and hardware accelerators · Digital IC design ·
+Computer architecture · AI and hardware accelerators · Digital & analog IC design ·
 AI for design automation
 
 ## Education
@@ -35,6 +35,35 @@ National Third Prize
 </span></div>
 
 ## Projects
+
+### KWT-1 Feed-Forward ASIC Accelerator on E203 RISC-V SoC
+*Core developer · Oct – Nov 2026 · SystemVerilog, C, Python, Synopsys VCS & Design Compiler, SMIC 40 nm*  
+*2026 National College Students Embedded Chip & System Design Competition — Chip Design Track*
+
+Designed a 32-lane INT16 linear-layer accelerator (`X[99,64] × W[64,256] + bias`,
+1.62M MACs/task) for the KWT-1 Transformer and integrated it into the Hummingbird
+E203 RISC-V SoC.
+
+- **Compute & memory architecture:** Evolved from a 4-lane baseline (830,016 core
+  cycles) to 4-row tiling (`TILE_ROWS=4`) and 32 parallel INT16 MAC lanes backed by
+  226 banked single-port SRAM macros (`128 KiB`), overlapping weight streaming with
+  compute (52,680 active core cycles; worst-layer quantization NRMSE **0.019653%**
+  across 600 validation audio clips).
+- **NICE coprocessor DMA:** Replaced CPU word-by-word MMIO (210,766 cycles/task,
+  711.7 task/s) with an autonomous E203 NICE DMA engine, cutting DTCM end-to-end
+  execution to **61,404 cycles/task** (**2,442.8 task/s** at 150 MHz, **3.43×
+  speedup**) for only **+0.85% area**, verified bit-exact across all 12 layers.
+- **Shared System Bus revision:** Built a compliant 512 KiB shared single-port SRAM
+  target (64 `RAMSP4096X16` macros) behind `sysmem_icb` without modifying E203's
+  CPU/bus fabric; passed all 12 layers end-to-end with cold initial load at 274,603
+  cycles/task (546.2 task/s), then tuned the controller down to **238,701
+  cycles/task** (**628.4 task/s**, +15.0%).
+- **SMIC 40 nm PPA:** Closed pre-layout timing at **150 MHz** (`SS 0.99 V / 125 °C`)
+  for `nice32_top` at **1.162 mm²** (0.862 mm² SRAM + 0.300 mm² logic) and **38.95 mW**
+  / **15.94 μJ/task** gate-level SAIF power (accelerator + internal SRAM; whole-SoC
+  power not yet measured).
+
+[Project details]({{< relref "/projects/kwt1-asic-accelerator" >}})
 
 ### 32-bit MIPS Processor
 *Sole developer · Mar – Oct 2026 · Verilog, Vivado*
@@ -77,6 +106,36 @@ I-Cache, and UART peripherals in a minimal SoC.
 
 [Project details]({{< relref "/projects/mips-processor" >}})
 
+### 5V-to-2.5V Precision LDO Regulator in TSMC 0.18 μm CMOS
+*Sole developer · Nov – Dec 2026 · Cadence Virtuoso, Spectre 18.1, Mentor Calibre, TSMC 0.18 μm*  
+*Undergraduate Thesis, Lanzhou University*
+
+Completed schematic design, analytical modeling, full-custom layout, and post-layout
+Calibre xRC PEX signoff for a 5V-to-2.5V LDO regulator using 3.3 V I/O devices
+(`tsmc18rf`).
+
+- **Circuit & drift cancellation:** Fixed five baseline schematic flaws and matched
+  the stacked diode feedback divider using a deep N-well upper NMOS (`nmos3vdnw`,
+  bulk tied to source) to cancel body-effect drift, holding `VOUT` within **±1 mV**
+  across 45 PVT corners (`−55` to `125 °C`, `4.75–5.25 V`). Added a single-dominant-pole
+  OCP loop clamping short-circuit current to **2.86 mA** with clean **0.843 ms**
+  zero-overshoot recovery.
+- **Full-custom layout & signoff:** Built a **180.0 μm × 98.5 μm (0.01773 mm²)**
+  layout with a 20-finger pass transistor, 32-segment `rphripoly` resistor, and closed
+  `DNW + NWELL` guard ring; passed **Calibre DRC (0 violations)**, **LVS (CORRECT)**,
+  and **Antenna (0 violations)** cleanly.
+- **Post-layout xRC PEX & Monte Carlo:** Extracted 1,687 R and 551 C; post-layout TT
+  achieves **2.49895 V** (`−68 μV` shift), **23.02 μA** I<sub>Q</sub>, **0.607 mV/V** line
+  regulation, **91.7 mV** dropout at 2 mA, **87.0 dB** loop gain, **90.1°** PM, and
+  **63.0 dB** PSRR at 1 kHz. Passed **1,000/1,000** Monte Carlo runs (`VOUT` σ =
+  3.05 mV, C<sub>pk</sub> = 5.35).
+- **System extensions:** Designed a **0.99 ppm/°C** curvature-compensated bandgap
+  reference (`1.250 V`, 16.7× lower drift than first-order) and a **121.0 dB**
+  three-stage RNMC output buffer (`11.5 mΩ` output impedance across `0.1–5 mA`); full
+  cascaded chain holds `2.5005 V` with **0.56 mV** drift over `−55` to `125 °C`.
+
+[Project details]({{< relref "/projects/tsmc18-ldo-regulator" >}})
+
 ### FPGA-Based Digital Security Sensor
 *Core developer · Jun – Aug 2026 · FPGA, Verilog, APB, clock-domain crossing*  
 *2026 FMSH Cup — Digital & FPGA track, national finalist · Advisor: Prof. Guipeng Liu ·
@@ -99,16 +158,22 @@ NMI or triggers key erasure directly in hardware without waiting for the CPU.
 ## Skills
 
 <div class="cv-entry"><span class="when">Languages</span><span>
-Verilog · C · Python · Tcl
+SystemVerilog · Verilog · C · Python · Tcl
 </span></div>
 
-<div class="cv-entry"><span class="when">Hardware & Tools</span><span>
-FPGA development · Xilinx Vivado (synthesis, implementation, timing closure, ILA debug) ·
-clock-domain crossing · APB
+<div class="cv-entry"><span class="when">Digital & ASIC</span><span>
+Xilinx Vivado (FPGA synthesis, timing closure, ILA debug) · Synopsys VCS & Design
+Compiler (SMIC 40 nm) · RISC-V E203 (NICE / ICB) · APB · clock-domain crossing
+</span></div>
+
+<div class="cv-entry"><span class="when">Analog & Signoff</span><span>
+Cadence Virtuoso & Spectre (TSMC 0.18 μm) · Mentor Calibre (DRC, LVS, Antenna, xRC
+PEX) · PVT & Monte Carlo verification
 </span></div>
 
 <div class="cv-entry"><span class="when">Automation</span><span>
-Tcl and Python scripts for EDA workflows and timing-report parsing · Git · Make
+Python and Tcl scripts for EDA flows, timing/PPA parsing, differential verification,
+and HDL linting · Git · Make
 </span></div>
 
 ## Test Scores

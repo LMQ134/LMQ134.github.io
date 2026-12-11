@@ -1,7 +1,7 @@
 ---
 title: "32-bit MIPS Processor: Design and Optimization"
 date: 2026-10-31
-weight: 1
+weight: 2
 description: "Design and FPGA implementation of a five-stage MIPS processor, covering memory-system optimization, timing closure, and a two-wide issue extension."
 summary: "A five-stage MIPS SoC supporting 47 instructions. Pushed clock frequency from 75 to 117 MHz, redesigned the load-store unit, and later added register renaming and two-wide in-order issue. Dual-issue cuts cycles by 33.9% on streaming copy and 24.3% on 16×16 matrix multiplication compared with single-issue mode on the same RTL."
 tags: ["MIPS", "Verilog", "Computer Architecture", "Superscalar", "FPGA", "Timing"]

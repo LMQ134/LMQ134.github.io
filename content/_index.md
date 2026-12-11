@@ -1,19 +1,19 @@
 I am an undergraduate studying **Microelectronics Science and Engineering** in the
 School of Physics at [Lanzhou University](https://www.lzu.edu.cn/). My research
-interests are **computer architecture, AI accelerators, and digital IC design**.
+interests are **computer architecture, AI accelerators, and IC design**.
 
-Most of my hands-on work has been in RTL design and FPGA implementation. I built a
-five-stage MIPS processor from scratch and pushed its clock frequency from 75 MHz to
-117 MHz by reworking the pipeline, memory path, and critical timing paths, then
-extended it with register renaming and two-wide in-order issue. I also co-developed
-an FPGA security sensor that catches clock glitches and voltage/temperature drift
-across four clock domains and triggers a hardware response without waiting on the CPU.
+My hands-on work spans RTL/FPGA design, ASIC front-end synthesis, and full-custom
+transistor-level layout. I built a 32-lane INT16 feed-forward neural network
+accelerator for the E203 RISC-V SoC in SMIC 40 nm, designed a five-stage MIPS
+processor on FPGA and extended it to two-wide issue, completed a full-custom
+5V-to-2.5V LDO regulator in TSMC 0.18 μm through Calibre DRC/LVS/xRC PEX signoff,
+and co-developed an FPGA fault-detection security sensor.
 
-Working through these projects made me curious about the gap between clean
-architecture diagrams and what actually happens after synthesis and place-and-route.
-Seeing routing congestion, memory latency, and resource limits reshape a design is
-what I want to study in graduate school, including how ML-assisted EDA can predict
-those bottlenecks earlier in the flow.
+Working across these layers made me curious about the gap between clean architecture
+diagrams and what actually happens after synthesis, place-and-route, and parasitic
+extraction. Seeing routing congestion, memory bandwidth, and physical constraints
+reshape a design is what I want to study in graduate school, including how
+ML-assisted EDA can predict those bottlenecks earlier in the flow.
 
 ## Research Interests
 
@@ -21,8 +21,8 @@ those bottlenecks earlier in the flow.
   latency behind independent work.
 - **AI & Hardware Accelerators** — dataflow mapping, on-chip buffering, and balancing
   compute against memory bandwidth.
-- **Digital IC Design** — RTL design, timing closure, clock-domain crossing, and
-  low-power implementation.
+- **Digital & Analog IC Design** — RTL design, timing closure, clock-domain crossing,
+  and full-custom transistor-level layout and verification.
 - **AI for Design Automation** — circuit representation learning and early prediction
   of timing, area, and routing quality before place-and-route.
 
@@ -44,6 +44,17 @@ School of Physics · Project 985 university<br>
 
 ## Selected Projects
 
+- **Oct – Nov 2026 — KWT-1 Feed-Forward ASIC Accelerator on E203 RISC-V SoC**  
+  Designed a 32-lane INT16 linear-layer accelerator (`X[99,64] × W[64,256] + bias`)
+  with 4-row tiling and 226 banked single-port SRAM macros, integrated into the
+  Hummingbird E203 SoC in **SMIC 40 nm**. Replacing CPU MMIO with a custom NICE
+  coprocessor DMA engine gave a **3.43× speedup** on the DTCM path (**61,404
+  cycles/task**, **2,443 task/s** at 150 MHz) for **+0.85% area** (**1.162 mm²**,
+  **38.95 mW** accelerator power, **15.94 μJ/task**). Also built a compliant 512 KiB
+  shared System Bus SRAM revision verified bit-exact across all 12 layers (**628.4
+  task/s** with cold initial load).
+  [Details]({{< relref "/projects/kwt1-asic-accelerator" >}})
+
 - **Mar – Oct 2026 — 32-bit MIPS Processor**  
   Built a five-stage pipelined processor supporting 47 MIPS instructions, precise
   exceptions, and interrupts, packaged with an I-Cache, CP0, and UART in a minimal
@@ -54,7 +65,18 @@ School of Physics · Project 985 university<br>
   and cycles per MAC by **24.3% on 16×16 matrix multiplication**.
   [Details]({{< relref "/projects/mips-processor" >}})
 
-- **2026 — FPGA-Based Digital Security Sensor**  
+- **Nov – Dec 2026 — 5V-to-2.5V Precision LDO Regulator in TSMC 0.18 μm CMOS**  
+  Undergraduate thesis covering circuit debugging, sizing, full-custom layout
+  (**0.0177 mm²**), and **Mentor Calibre DRC/LVS/Antenna/xRC PEX** signoff in
+  Cadence Virtuoso and Spectre 18.1. Deep N-well feedback matching keeps `VOUT`
+  within **±1 mV** across 45 PVT corners (`−55` to `125 °C`), with **23.0 μA**
+  quiescent current, **87.0 dB** loop gain, **90.1°** phase margin, **63.0 dB** PSRR,
+  and 100% pass across 1,000 Monte Carlo runs (C<sub>pk</sub> = 5.35). Also built a
+  **0.99 ppm/°C** curvature-compensated bandgap reference and a **121 dB** three-stage
+  RNMC output buffer.
+  [Details]({{< relref "/projects/tsmc18-ldo-regulator" >}})
+
+- **Jun – Aug 2026 — FPGA-Based Digital Security Sensor**  
   Built a hardware monitor that detects clock glitches and temperature or voltage
   drift across four clock domains, combining a ring oscillator, delay-line and
   pulse-width detectors, startup self-calibration, and a watchdog. On a fault, the
@@ -67,20 +89,25 @@ School of Physics · Project 985 university<br>
 ## Skills
 
 <div class="cv-entry"><span class="when">Languages</span><span>
-Verilog · C · Python · Tcl
+SystemVerilog · Verilog · C · Python · Tcl
 </span></div>
 
-<div class="cv-entry"><span class="when">Hardware</span><span>
-FPGA development · Xilinx Vivado (synthesis, implementation, timing closure, ILA debug) ·
-clock-domain crossing · APB
+<div class="cv-entry"><span class="when">Digital & ASIC</span><span>
+Xilinx Vivado (FPGA synthesis, timing closure, ILA debug) · Synopsys VCS & Design
+Compiler (SMIC 40 nm) · RISC-V E203 (NICE / ICB) · APB · clock-domain crossing
+</span></div>
+
+<div class="cv-entry"><span class="when">Analog & Signoff</span><span>
+Cadence Virtuoso & Spectre (TSMC 0.18 μm) · Mentor Calibre (DRC, LVS, Antenna, xRC
+PEX) · PVT & Monte Carlo verification
 </span></div>
 
 <div class="cv-entry"><span class="when">Automation</span><span>
-Tcl and Python scripts for project setup, implementation, bitstream generation,
-timing-report parsing, and HDL linting · Git · Make
+Python and Tcl scripts for EDA flows, timing/PPA parsing, differential verification,
+and HDL linting · Git · Make
 </span></div>
 
 ---
 
 I am applying to **Fall 2027 Ph.D. programs** in computer architecture, AI accelerators,
-and digital IC design. Feel free to reach out by email.
+and IC design. Feel free to reach out by email.
