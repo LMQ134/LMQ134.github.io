@@ -8,7 +8,7 @@ tags: ["ASIC", "AI Accelerator", "SystemVerilog", "RISC-V", "SMIC 40nm", "Synops
 ---
 
 **Core developer · Sep – Nov 2026 · SystemVerilog, C, Python, Synopsys VCS & Design Compiler, SMIC 40 nm**  
-**2026 National College Students Embedded Chip & System Design Competition — Chip Design Track · [Code](https://github.com/LMQ134/ASIC)**
+**2026 National College Students Embedded Chip & System Design Competition — Chip Design Track · [Code](https://github.com/LMQ134/KWT-1-ASIC-Accelerator)**
 
 This project accelerates the first linear layer of the KWT-1 (Keyword Transformer)
 feed-forward network inside the Hummingbird E203 RISC-V SoC. Each task computes a

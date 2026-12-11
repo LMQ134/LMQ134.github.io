@@ -38,7 +38,7 @@ National Third Prize
 
 ### KWT-1 Feed-Forward ASIC Accelerator on E203 RISC-V SoC
 *Core developer · Sep – Nov 2026 · SystemVerilog, C, Python, Synopsys VCS & Design Compiler, SMIC 40 nm*  
-*2026 National College Students Embedded Chip & System Design Competition — Chip Design Track · [Code](https://github.com/LMQ134/ASIC)*
+*2026 National College Students Embedded Chip & System Design Competition — Chip Design Track · [Code](https://github.com/LMQ134/KWT-1-ASIC-Accelerator)*
 
 Designed a 32-lane INT16 linear-layer accelerator (`X[99,64] × W[64,256] + bias`,
 1.62M MACs/task) for the KWT-1 Transformer and integrated it into the Hummingbird
@@ -66,7 +66,7 @@ E203 RISC-V SoC.
 [Project details]({{< relref "/projects/kwt1-asic-accelerator" >}})
 
 ### 32-bit MIPS Processor
-*Sole developer · Mar – Oct 2026 · Verilog, Vivado*
+*Sole developer · Mar – Oct 2026 · Verilog, Vivado · [Code](https://github.com/LMQ134/mips-dual-issue-cpu)*
 
 Built a five-stage pipelined processor supporting 47 MIPS instructions, precise
 exceptions, and interrupts, along with hazard handling, CP0, a two-way set-associative

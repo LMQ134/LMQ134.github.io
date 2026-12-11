@@ -62,7 +62,7 @@ School of Physics · Project 985 university<br>
   shared System Bus SRAM revision verified bit-exact across all 12 layers (**628.4
   task/s** with cold initial load).
   [Details]({{< relref "/projects/kwt1-asic-accelerator" >}}) ·
-  [Code](https://github.com/LMQ134/ASIC)
+  [Code](https://github.com/LMQ134/KWT-1-ASIC-Accelerator)
 
 - **Mar – Oct 2026 — 32-bit MIPS Processor**  
   Built a five-stage pipelined processor supporting 47 MIPS instructions, precise
@@ -72,7 +72,8 @@ School of Physics · Project 985 university<br>
   added register renaming and two-wide in-order issue; compared against single-issue
   mode on the same RTL, dual-issue cuts cycles per word by **33.9% on streaming copy**
   and cycles per MAC by **24.3% on 16×16 matrix multiplication**.
-  [Details]({{< relref "/projects/mips-processor" >}})
+  [Details]({{< relref "/projects/mips-processor" >}}) ·
+  [Code](https://github.com/LMQ134/mips-dual-issue-cpu)
 
 - **Oct – Dec 2026 — 5V-to-2.5V Precision LDO Regulator in TSMC 0.18 μm CMOS**  
   Undergraduate thesis covering circuit debugging, sizing, full-custom layout

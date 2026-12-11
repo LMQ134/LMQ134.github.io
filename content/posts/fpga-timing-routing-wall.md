@@ -86,4 +86,6 @@ Every iteration above took an hour-scale synthesis and place-and-route loop just
 learn that a clean-looking RTL change created a routing hotspot. Having fast,
 ML-assisted predictors that can flag routing congestion and post-P&R timing cliffs
 directly from RTL or early netlists—before burning a full implementation run—is a
-problem I want to work on in graduate school.
+problem I want to work on in graduate school. The open-source Verilog RTL, Vivado
+timing scripts, and Python differential verification suite are available at
+[github.com/LMQ134/mips-dual-issue-cpu](https://github.com/LMQ134/mips-dual-issue-cpu).

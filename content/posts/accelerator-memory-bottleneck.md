@@ -88,4 +88,4 @@ Looking at the progression from 210k MMIO cycles → 61k DTCM NICE cycles → 23
 cold-loaded shared-bus cycles reinforced one rule for accelerator design: **never
 evaluate a compute array in isolation from its memory hierarchy, bus protocol, and
 loading boundary.** The open-source RTL and testbenches for this project are available
-at [github.com/LMQ134/ASIC](https://github.com/LMQ134/ASIC).
+at [github.com/LMQ134/KWT-1-ASIC-Accelerator](https://github.com/LMQ134/KWT-1-ASIC-Accelerator).

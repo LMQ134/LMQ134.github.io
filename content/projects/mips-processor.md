@@ -9,7 +9,7 @@ tags: ["MIPS", "Verilog", "Computer Architecture", "Superscalar", "FPGA", "Timin
 
 **Sole developer · Mar – Oct 2026 · Verilog, Vivado**  
 **National College Student Computer System Capability Competition — CPU Design
-Competition, National Excellence Award**
+Competition, National Excellence Award · [Code](https://github.com/LMQ134/mips-dual-issue-cpu)**
 
 I built a 32-bit five-stage pipelined processor supporting 47 MIPS instructions,
 precise exceptions, and interrupts, along with hazard handling, CP0, a two-way
