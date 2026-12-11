@@ -125,8 +125,8 @@ Tcl and Python scripts for EDA workflows and timing-report analysis · Git · Ma
 
 ## Test Scores
 
-<div class="cv-entry"><span class="when">IELTS</span><span>6.0</span></div>
+<div class="cv-entry"><span class="when">IELTS</span><span>6.5</span></div>
 
 ---
 
-<small>Last updated: October 2026</small>
+<small>Last updated: December 2026</small>
