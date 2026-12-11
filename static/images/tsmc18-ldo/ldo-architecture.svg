@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="870" viewBox="0 0 1540 870">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs>
+  <marker id="arrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto">
+    <path d="M0 0 L9 4 L0 8 Z" fill="#405368"/>
+  </marker>
+  <marker id="arrow-orange" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto">
+    <path d="M0 0 L9 4 L0 8 Z" fill="#B96328"/>
+  </marker>
+  <marker id="arrow-green" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto">
+    <path d="M0 0 L9 4 L0 8 Z" fill="#2a6f52"/>
+  </marker>
+</defs>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #26394d; }
+</style>
+
+<!-- Title -->
+<text x="48" y="60" font-size="33" font-weight="700" fill="#163548">5V-to-2.5V Precision LDO Architecture &amp; Cascaded Extensions (TSMC 0.18 μm)</text>
+<text x="48" y="96" font-size="20" fill="#506776">Core regulator with deep N-well feedback matching and OCP protection, flanked by optional bandgap and 3-stage buffer</text>
+<line x1="48" y1="118" x2="1492" y2="118" stroke="#163548" stroke-width="2.5"/>
+
+<!-- Core LDO boundary -->
+<rect x="336" y="148" width="854" height="674" rx="18" fill="#fbfcfe" stroke="#9bb0c7" stroke-width="2"/>
+<text x="364" y="186" font-size="22" font-weight="700" fill="#163548">LDO Core (ldo_core · 180.0 × 98.5 μm · IQ = 23.0 μA)</text>
+
+<!-- Optional Front-End Bandgap -->
+<rect x="48" y="346" width="234" height="172" rx="12" fill="#f3f6fa" stroke="#7d92a8" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="165" y="384" text-anchor="middle" font-size="16" font-weight="700" fill="#506776">Front-End Extension</text>
+<text x="165" y="420" text-anchor="middle" font-size="21" font-weight="700">High-Order</text>
+<text x="165" y="448" text-anchor="middle" font-size="21" font-weight="700">Bandgap Ref</text>
+<text x="165" y="486" text-anchor="middle" font-size="16" fill="#506776">1.250 V · 0.99 ppm/°C</text>
+
+<!-- Arrow Bandgap -> OTA -->
+<line x1="282" y1="432" x2="366" y2="432" stroke="#405368" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="322" y="418" text-anchor="middle" font-size="17" font-weight="700">VIN</text>
+<text x="322" y="456" text-anchor="middle" font-size="16" fill="#506776">1.25 V</text>
+
+<!-- Bias Network -->
+<rect x="370" y="218" width="300" height="96" rx="12" fill="#edf3fa" stroke="#405368" stroke-width="2"/>
+<text x="520" y="256" text-anchor="middle" font-size="21" font-weight="700">Bias Network</text>
+<text x="520" y="288" text-anchor="middle" font-size="15.5" fill="#506776">R0 = 1.2 MΩ · M8/M9/M11/M14/M15</text>
+
+<!-- Arrow Bias -> OTA -->
+<line x1="520" y1="314" x2="520" y2="352" stroke="#405368" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="534" y="340" font-size="15" font-weight="600" fill="#506776">nbias, vb_casc</text>
+
+<!-- Telescopic Cascode OTA -->
+<rect x="370" y="356" width="300" height="164" rx="12" fill="#edf3fa" stroke="#405368" stroke-width="2"/>
+<text x="520" y="396" text-anchor="middle" font-size="21" font-weight="700">Telescopic Cascode</text>
+<text x="520" y="424" text-anchor="middle" font-size="21" font-weight="700">Error Amplifier</text>
+<text x="520" y="460" text-anchor="middle" font-size="16" fill="#506776">M2/M3 · M13/M16 · M17/M18</text>
+<text x="520" y="490" text-anchor="middle" font-size="16.5" font-weight="600" fill="#28658E">A_ota = 46.7 dB</text>
+
+<!-- Arrow OTA -> Pass Transistor -->
+<line x1="670" y1="432" x2="800" y2="432" stroke="#405368" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="720" y="418" text-anchor="middle" font-size="17" font-weight="700">vg_pass</text>
+
+<!-- VDD Rail (well below LDO Core title) -->
+<text x="960" y="232" text-anchor="middle" font-size="18" font-weight="700" fill="#B96328">VDD = 5.0 V (4.75–5.25 V)</text>
+<line x1="860" y1="246" x2="1060" y2="246" stroke="#B96328" stroke-width="4"/>
+<line x1="960" y1="246" x2="960" y2="352" stroke="#B96328" stroke-width="3" marker-end="url(#arrow-orange)"/>
+
+<!-- PMOS Pass Transistor -->
+<rect x="804" y="356" width="312" height="156" rx="12" fill="#fff2de" stroke="#405368" stroke-width="2"/>
+<text x="960" y="394" text-anchor="middle" font-size="21" font-weight="700">PMOS Pass Device</text>
+<text x="960" y="426" text-anchor="middle" font-size="18" font-weight="600">M19 (240 μm / 0.5 μm)</text>
+<text x="960" y="458" text-anchor="middle" font-size="15.5" fill="#506776">12 μm × 20 fingers · A_pass = 46.3 dB</text>
+<text x="960" y="486" text-anchor="middle" font-size="15.5" fill="#506776">V_DO = 91.7 mV @ 2 mA (PEX)</text>
+
+<!-- OCP Auxiliary Loop (routed cleanly to vg_pass node at x=772, clear of label) -->
+<rect x="708" y="268" width="192" height="62" rx="10" fill="#fdece8" stroke="#B96328" stroke-width="2"/>
+<text x="804" y="295" text-anchor="middle" font-size="16.5" font-weight="700" fill="#9a4a18">OCP Clamp Loop</text>
+<text x="804" y="318" text-anchor="middle" font-size="14.5" fill="#9a4a18">2.86 mA limit · 0.84 ms rec.</text>
+<line x1="774" y1="330" x2="774" y2="424" stroke="#B96328" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrow-orange)"/>
+<circle cx="774" cy="432" r="4" fill="#B96328"/>
+
+<!-- VOUT horizontal bus -->
+<line x1="1116" y1="432" x2="1250" y2="432" stroke="#2a6f52" stroke-width="3.5" marker-end="url(#arrow-green)"/>
+<circle cx="1152" cy="432" r="5" fill="#2a6f52"/>
+<text x="1182" y="415" text-anchor="middle" font-size="18" font-weight="700" fill="#2a6f52">VOUT</text>
+<text x="1182" y="456" text-anchor="middle" font-size="16.5" font-weight="600" fill="#2a6f52">2.499 V</text>
+
+<!-- Feedback branch down from VOUT node -->
+<polyline points="1152,432 1152,650 1118,650" fill="none" stroke="#2a6f52" stroke-width="3" marker-end="url(#arrow-green)"/>
+
+<!-- DNW Feedback Divider -->
+<rect x="698" y="578" width="416" height="146" rx="12" fill="#eaf5ee" stroke="#2a6f52" stroke-width="2"/>
+<text x="906" y="614" text-anchor="middle" font-size="20" font-weight="700" fill="#163548">Deep N-Well Diode Divider (β = 0.50)</text>
+<text x="906" y="646" text-anchor="middle" font-size="16.5" font-weight="600">M20 (nmos3vdnw, B=S=vfb) + M4 (nmos3v)</text>
+<text x="906" y="676" text-anchor="middle" font-size="15.5" fill="#506776">1:1 matched (2 μm / 6 μm) · V_SB = 0</text>
+<text x="906" y="704" text-anchor="middle" font-size="15.5" font-weight="600" fill="#2a6f52">Cancels body-effect drift (±1 mV across 45 PVT)</text>
+
+<!-- Feedback return to OTA -->
+<polyline points="698,650 520,650 520,524" fill="none" stroke="#2a6f52" stroke-width="3" marker-end="url(#arrow-green)"/>
+<text x="608" y="636" text-anchor="middle" font-size="17" font-weight="700" fill="#2a6f52">vfb (1.25 V)</text>
+
+<!-- Optional Back-End 3-Stage Buffer -->
+<rect x="1254" y="346" width="238" height="172" rx="12" fill="#f3f6fa" stroke="#7d92a8" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="1373" y="384" text-anchor="middle" font-size="16" font-weight="700" fill="#506776">Back-End Extension</text>
+<text x="1373" y="420" text-anchor="middle" font-size="21" font-weight="700">3-Stage RNMC</text>
+<text x="1373" y="448" text-anchor="middle" font-size="21" font-weight="700">Output Buffer</text>
+<text x="1373" y="486" text-anchor="middle" font-size="15.5" fill="#506776">121 dB · 11.5 mΩ (0.1–5 mA)</text>
+
+<!-- Off-chip Load Cap + ESR box -->
+<rect x="1254" y="578" width="238" height="128" rx="12" fill="#f0f4f8" stroke="#405368" stroke-width="2"/>
+<text x="1373" y="616" text-anchor="middle" font-size="19" font-weight="700">Off-Chip Load</text>
+<text x="1373" y="648" text-anchor="middle" font-size="16.5" font-weight="600">CL = 1 μF · RESR = 1.6 Ω</text>
+<text x="1373" y="678" text-anchor="middle" font-size="15" fill="#506776">f_z,esr = 99.5 kHz · PM = 90.1°</text>
+<polyline points="1220,432 1220,642 1250,642" fill="none" stroke="#405368" stroke-width="2.5" marker-end="url(#arrow)"/>
+<circle cx="1220" cy="432" r="4.5" fill="#405368"/>
+
+<!-- Summary bar at bottom -->
+<rect x="358" y="756" width="810" height="44" rx="8" fill="#edf3fa" stroke="#9bb0c7" stroke-width="1.5"/>
+<text x="763" y="784" text-anchor="middle" font-size="16" font-weight="600" fill="#163548">Calibre Signoff: DRC = 0 · LVS = CORRECT · Antenna = 0 · xRC PEX (1,687 R + 551 C) · 1,000 MC (Cpk = 5.35)</text>
+</svg>
