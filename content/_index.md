@@ -1,30 +1,38 @@
 I am an undergraduate studying **Microelectronics Science and Engineering** in the
-School of Physics at [Lanzhou University](https://www.lzu.edu.cn/). My research
-interests are **computer architecture, AI accelerators, and IC design**.
+School of Physics at [Lanzhou University](https://www.lzu.edu.cn/). My work sits at
+the intersection of **computer architecture, AI accelerators, and physical-aware IC
+design**.
 
-My hands-on work spans RTL/FPGA design, ASIC front-end synthesis, and full-custom
-transistor-level layout. I built a 32-lane INT16 feed-forward neural network
-accelerator for the E203 RISC-V SoC in SMIC 40 nm, designed a five-stage MIPS
-processor on FPGA and extended it to two-wide issue, completed a full-custom
-5V-to-2.5V LDO regulator in TSMC 0.18 μm through Calibre DRC/LVS/xRC PEX signoff,
-and co-developed an FPGA fault-detection security sensor.
+Across four hardware projects—spanning RTL/FPGA microarchitecture, SMIC 40 nm ASIC
+synthesis, and TSMC 0.18 μm full-custom layout—I kept running into the same theme:
+**clean architecture diagrams routinely break down once physical reality enters the
+loop.** On FPGA, pushing a MIPS core toward 125 MHz hit a 69–83% routing-delay wall
+and showed that barely clearing 0 ns WNS still fails on real hardware. On ASIC, a
+32-lane INT16 neural network accelerator sat idle for over 114,000 cycles until I
+replaced CPU MMIO with an autonomous NICE DMA engine. On full-custom CMOS,
+post-layout parasitics, substrate conductance, and short-circuit gate stress mattered
+just as much as the textbook small-signal model.
 
-Working across these layers made me curious about the gap between clean architecture
-diagrams and what actually happens after synthesis, place-and-route, and parasitic
-extraction. Seeing routing congestion, memory bandwidth, and physical constraints
-reshape a design is what I want to study in graduate school, including how
-ML-assisted EDA can predict those bottlenecks earlier in the flow.
+In graduate school, I want to study how architectural decisions and physical
+implementation interact—both by designing memory-aware accelerator and processor
+microarchitectures, and by using ML-assisted EDA to predict routing, timing, and PPA
+bottlenecks much earlier in the flow.
 
-## Research Interests
+## Research Focus
 
-- **Computer Architecture** — processor pipelines, memory systems, and hiding memory
-  latency behind independent work.
-- **AI & Hardware Accelerators** — dataflow mapping, on-chip buffering, and balancing
-  compute against memory bandwidth.
-- **Digital & Analog IC Design** — RTL design, timing closure, clock-domain crossing,
-  and full-custom transistor-level layout and verification.
-- **AI for Design Automation** — circuit representation learning and early prediction
-  of timing, area, and routing quality before place-and-route.
+- **Memory-Aware Architecture & AI Accelerators** — co-designing compute datapaths,
+  on-chip SRAM banking, non-blocking load-store units, and DMA/bus interfaces so
+  parallel hardware is not starved by memory latency or bandwidth.
+- **Physical-Aware IC Design & ML-Assisted EDA** — modeling how RTL and circuit
+  choices map to post-implementation timing, routing congestion, and layout
+  parasitics, and exploring learned predictors that flag physical bottlenecks before
+  full place-and-route.
+
+**Questions I want to explore in my Ph.D.:**
+1. How much off-chip memory latency can lightweight scheduling and autonomous data
+   movement hide before scheduling hardware itself hits a timing or area wall?
+2. Can RTL- and netlist-level representations predict routing-dominated timing cliffs
+   and post-layout degradation accurately enough to guide architectural pruning early?
 
 ## Education
 
@@ -53,7 +61,8 @@ School of Physics · Project 985 university<br>
   **38.95 mW** accelerator power, **15.94 μJ/task**). Also built a compliant 512 KiB
   shared System Bus SRAM revision verified bit-exact across all 12 layers (**628.4
   task/s** with cold initial load).
-  [Details]({{< relref "/projects/kwt1-asic-accelerator" >}})
+  [Details]({{< relref "/projects/kwt1-asic-accelerator" >}}) ·
+  [Code](https://github.com/LMQ134/ASIC)
 
 - **Mar – Oct 2026 — 32-bit MIPS Processor**  
   Built a five-stage pipelined processor supporting 47 MIPS instructions, precise
@@ -110,4 +119,4 @@ and HDL linting · Git · Make
 ---
 
 I am applying to **Fall 2027 Ph.D. programs** in computer architecture, AI accelerators,
-and IC design. Feel free to reach out by email.
+and IC design / EDA. Feel free to reach out by email.

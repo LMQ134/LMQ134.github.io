@@ -38,7 +38,7 @@ National Third Prize
 
 ### KWT-1 Feed-Forward ASIC Accelerator on E203 RISC-V SoC
 *Core developer · Sep – Nov 2026 · SystemVerilog, C, Python, Synopsys VCS & Design Compiler, SMIC 40 nm*  
-*2026 National College Students Embedded Chip & System Design Competition — Chip Design Track*
+*2026 National College Students Embedded Chip & System Design Competition — Chip Design Track · [Code](https://github.com/LMQ134/ASIC)*
 
 Designed a 32-lane INT16 linear-layer accelerator (`X[99,64] × W[64,256] + bias`,
 1.62M MACs/task) for the KWT-1 Transformer and integrated it into the Hummingbird
