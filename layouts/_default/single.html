@@ -1,7 +1,27 @@
 {{- define "main" }}
 
 <article class="post-single">
+  {{- $backURL := "" }}
+  {{- $backLabel := "" }}
+  {{- if eq .Section "projects" }}
+    {{- $backURL = "projects/" | relURL }}
+    {{- $backLabel = "Back to Projects" }}
+  {{- else if eq .Section "posts" }}
+    {{- $backURL = "posts/" | relURL }}
+    {{- $backLabel = "Back to Notes" }}
+  {{- else if .Parent }}
+    {{- $backURL = .Parent.RelPermalink }}
+    {{- $backLabel = printf "Back to %s" (.Parent.Title | default "Home") }}
+  {{- end }}
   <header class="post-header">
+    {{- if $backURL }}
+    <div class="post-back-wrap">
+      <a class="post-back-btn" href="{{ $backURL }}">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-7-7 7 7 7"/></svg>
+        <span>{{ $backLabel }}</span>
+      </a>
+    </div>
+    {{- end }}
     {{ partial "breadcrumbs.html" . }}
     <h1 class="post-title entry-hint-parent">
       {{ .Title }}
@@ -44,6 +64,14 @@
       <li><a href="{{ .Permalink }}">{{ .LinkTitle }}</a></li>
       {{- end }}
     </ul>
+    {{- if $backURL }}
+    <div class="post-back-wrap post-back-bottom">
+      <a class="post-back-btn" href="{{ $backURL }}">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-7-7 7 7 7"/></svg>
+        <span>{{ $backLabel }}</span>
+      </a>
+    </div>
+    {{- end }}
     {{- if (.Param "ShowPostNavLinks") }}
     {{- partial "post_nav_links.html" . }}
     {{- end }}

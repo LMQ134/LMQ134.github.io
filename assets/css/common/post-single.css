@@ -3,6 +3,41 @@
     margin: 24px auto var(--content-gap) auto;
 }
 
+.post-back-wrap {
+    margin-bottom: 14px;
+}
+
+.post-back-bottom {
+    margin-top: 24px;
+    margin-bottom: 0;
+}
+
+.post-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--secondary);
+    background: #ffffff;
+    border: 1px solid #d8dee6;
+    border-radius: 6px;
+    text-decoration: none;
+    box-shadow: none !important;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.post-back-btn:hover {
+    color: var(--primary);
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+.post-back-btn svg {
+    flex-shrink: 0;
+}
+
 .post-title {
     margin-bottom: 20px;
     font-size: 36px;
