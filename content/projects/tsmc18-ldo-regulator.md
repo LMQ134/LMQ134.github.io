@@ -7,11 +7,11 @@ summary: "Undergraduate thesis in TSMC 0.18 μm CMOS (Cadence Virtuoso, Spectre,
 tags: ["Analog IC", "LDO", "Cadence Virtuoso", "Spectre", "Calibre PEX", "TSMC 0.18um"]
 ---
 
-**Sole developer · Oct – Dec 2026 · Cadence Virtuoso IC618, Spectre 18.1, Mentor Calibre, TSMC 0.18 μm (`tsmc18rf`)**  
+**Sole developer · Oct – Dec 2026 · Cadence Virtuoso IC618, Spectre 18.1, Mentor Calibre, TSMC 0.18 μm CMOS**  
 **Undergraduate Thesis, Lanzhou University**
 
 This project covers the full transistor-level flow for a **5 V to 2.5 V low-dropout
-linear regulator** in TSMC 0.18 μm CMOS (`tsmc18rf` 3.3 V I/O devices), from circuit
+linear regulator** in TSMC 0.18 μm CMOS (3.3 V I/O devices), from circuit
 debugging and analytical derivation through full-custom physical layout, Calibre
 signoff, post-layout xRC extraction, and front-end/back-end system extensions.
 
@@ -37,7 +37,7 @@ schematic while keeping the topology intact:
    ~1.45 V cascode bias across PVT.
 3. **Eliminating feedback body-effect drift:** Moving `VOUT` to the pass-transistor
    drain (`M19.D`) and placing the upper feedback diode `M20` in an isolated **deep
-   N-well (`nmos3vdnw`)** with its bulk tied to its source (`vfb`) matched `M20` and
+   N-well NMOS** with its bulk tied to its source (`vfb`) matched `M20` and
    `M4` 1:1 with V<sub>SB</sub> = 0. That cancels first-order V<sub>TH</sub> and mobility drift,
    keeping `VOUT` within **±1 mV** across −55 °C to 125 °C (versus >±120 mV drift
    with a grounded-substrate NMOS).
@@ -59,9 +59,9 @@ schematic while keeping the topology intact:
 ## Physical Layout and Calibre Signoff
 
 I built the full-custom layout of `ldo_core` in Virtuoso (`180.0 μm × 98.5 μm`,
-**0.01773 mm²**) using `tsmc18rf` Pcells:
+**0.01773 mm²**) using standard PDK Pcells:
 
-- A 32-segment serpentine high-resistance poly resistor (`rphripoly`) for `R0` on the
+- A 32-segment serpentine high-resistance poly resistor for `R0` on the
   left, paired with a unified N-well PMOS block on the right.
 - A 20-finger PMOS pass device (`12 μm × 20`) routed with combed M1 source feeds, a
   17 μm M2 power bus, and a 3–4 μm M3 output bus (electromigration checked at 2 mA:
@@ -71,18 +71,18 @@ I built the full-custom layout of `ldo_core` in Virtuoso (`180.0 μm × 98.5 μm
 
 <figure class="diagram-figure">
   <img src="/images/tsmc18-ldo/virtuoso-layout.png" alt="Full-custom TSMC 0.18 um physical layout of ldo_core in Cadence Virtuoso" loading="lazy">
-  <figcaption><strong>Figure 4.</strong> Full-custom layout of <code>ldo_core</code> (180.0 μm × 98.5 μm, 0.01773 mm²) showing the 32-segment <code>rphripoly</code> resistor (left), unified N-well PMOS block and 20-finger pass device (top right), and closed DNW guard ring around <code>M20</code> (middle right).</figcaption>
+  <figcaption><strong>Figure 4.</strong> Full-custom layout of <code>ldo_core</code> (180.0 μm × 98.5 μm, 0.01773 mm²) showing the 32-segment high-resistance poly resistor (left), unified N-well PMOS block and 20-finger pass device (top right), and closed DNW guard ring around <code>M20</code> (middle right).</figcaption>
 </figure>
 
 All physical signoff checks ran cleanly in **Mentor Calibre v2019.3**:
 
-| Signoff Step | Tool / Deck | Result |
+| Signoff Step | Tool | Result |
 |---|---|---|
 | Schematic ERC | Virtuoso `schCheck` | **8/8 schematics clean** (0 errors, 0 warnings) |
-| DRC | Calibre DRC (`CL18S3_4M.25b`) | **0 violations** across 3,432 flat shapes |
-| LVS | Calibre LVS (`V1.3b`) | **CORRECT** (4/4 ports, 11/11 nets, 15/15 reduced devices) |
-| Antenna | Calibre ANT | **0 violations** |
-| Parasitic extraction | Calibre xRC (`-rc`) | Extracted **1,687 R + 551 C** across 51 MOS fingers + 32 resistor segments |
+| DRC | Mentor Calibre DRC | **0 violations** across 3,432 flat shapes |
+| LVS | Mentor Calibre LVS | **CORRECT** (4/4 ports, 11/11 nets, 15/15 reduced devices) |
+| Antenna | Mentor Calibre ANT | **0 violations** |
+| Parasitic extraction | Mentor Calibre xRC (`-rc`) | Extracted **1,687 R + 551 C** across 51 MOS fingers + 32 resistor segments |
 
 ## Pre-Layout vs. Calibre xRC Post-Layout Results
 

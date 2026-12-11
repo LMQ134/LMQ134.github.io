@@ -87,7 +87,7 @@
 <!-- DNW Feedback Divider -->
 <rect x="698" y="578" width="416" height="146" rx="12" fill="#eaf5ee" stroke="#2a6f52" stroke-width="2"/>
 <text x="906" y="614" text-anchor="middle" font-size="20" font-weight="700" fill="#163548">Deep N-Well Diode Divider (β = 0.50)</text>
-<text x="906" y="646" text-anchor="middle" font-size="16.5" font-weight="600">M20 (nmos3vdnw, B=S=vfb) + M4 (nmos3v)</text>
+<text x="906" y="646" text-anchor="middle" font-size="16.5" font-weight="600">M20 (DNW NMOS, B=S=vfb) + M4 (NMOS)</text>
 <text x="906" y="676" text-anchor="middle" font-size="15.5" fill="#506776">1:1 matched (2 μm / 6 μm) · V_SB = 0</text>
 <text x="906" y="704" text-anchor="middle" font-size="15.5" font-weight="600" fill="#2a6f52">Cancels body-effect drift (±1 mV across 45 PVT)</text>
 

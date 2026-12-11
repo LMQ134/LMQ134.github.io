@@ -111,17 +111,16 @@ I-Cache, and UART peripherals in a minimal SoC.
 *Undergraduate Thesis, Lanzhou University*
 
 Completed schematic design, analytical modeling, full-custom layout, and post-layout
-Calibre xRC PEX signoff for a 5V-to-2.5V LDO regulator using 3.3 V I/O devices
-(`tsmc18rf`).
+Calibre xRC PEX signoff for a 5V-to-2.5V LDO regulator using 3.3 V I/O devices.
 
 - **Circuit & drift cancellation:** Fixed five baseline schematic flaws and matched
-  the stacked diode feedback divider using a deep N-well upper NMOS (`nmos3vdnw`,
-  bulk tied to source) to cancel body-effect drift, holding `VOUT` within **±1 mV**
+  the stacked diode feedback divider using a deep N-well upper NMOS (bulk tied to
+  source) to cancel body-effect drift, holding `VOUT` within **±1 mV**
   across 45 PVT corners (`−55` to `125 °C`, `4.75–5.25 V`). Added a single-dominant-pole
   OCP loop clamping short-circuit current to **2.86 mA** with clean **0.843 ms**
   zero-overshoot recovery.
 - **Full-custom layout & signoff:** Built a **180.0 μm × 98.5 μm (0.01773 mm²)**
-  layout with a 20-finger pass transistor, 32-segment `rphripoly` resistor, and closed
+  layout with a 20-finger pass transistor, 32-segment high-resistance poly resistor, and closed
   `DNW + NWELL` guard ring; passed **Calibre DRC (0 violations)**, **LVS (CORRECT)**,
   and **Antenna (0 violations)** cleanly.
 - **Post-layout xRC PEX & Monte Carlo:** Extracted 1,687 R and 551 C; post-layout TT
