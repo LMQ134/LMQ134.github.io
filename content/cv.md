@@ -99,15 +99,6 @@ without waiting for CPU software.
 
 [Project details]({{< relref "/projects/security-sensor" >}})
 
-### Video Style Transfer on Zynq
-*In progress · 2026 · Zynq-7020, Verilog, Vivado*
-
-Built an OV5640 camera-to-display pipeline with a lookup-table style filter.
-Working on a small convolutional accelerator in programmable logic, with DDR frame
-storage and line buffers to fit the Zynq-7020's compute and memory resources.
-
-[Project details]({{< relref "/projects/zynq-style-transfer" >}})
-
 ## Skills
 
 <div class="cv-entry"><span class="when">Languages</span><span>

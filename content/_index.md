@@ -62,13 +62,6 @@ School of Physics · Project 985 university<br>
   [Details]({{< relref "/projects/security-sensor" >}}) ·
   [Code](https://github.com/LMQ134/fuweibei)
 
-- **2026 – present — Video Style Transfer on Zynq** *(in progress)*  
-  Built a camera-to-display pipeline on a Zynq-7020. The current style stage uses a
-  lookup-table filter; I am working on replacing it with a small convolutional network
-  in programmable logic. The next design steps are to move frame storage to DDR and
-  use line buffers to limit on-chip feature-map storage.
-  [Details]({{< relref "/projects/zynq-style-transfer" >}})
-
 ## Skills
 
 <div class="cv-entry"><span class="when">Languages</span><span>
