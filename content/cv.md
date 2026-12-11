@@ -37,7 +37,7 @@ National Third Prize
 ## Projects
 
 ### KWT-1 Feed-Forward ASIC Accelerator on E203 RISC-V SoC
-*Core developer · Oct – Nov 2026 · SystemVerilog, C, Python, Synopsys VCS & Design Compiler, SMIC 40 nm*  
+*Core developer · Sep – Nov 2026 · SystemVerilog, C, Python, Synopsys VCS & Design Compiler, SMIC 40 nm*  
 *2026 National College Students Embedded Chip & System Design Competition — Chip Design Track*
 
 Designed a 32-lane INT16 linear-layer accelerator (`X[99,64] × W[64,256] + bias`,
@@ -107,7 +107,7 @@ I-Cache, and UART peripherals in a minimal SoC.
 [Project details]({{< relref "/projects/mips-processor" >}})
 
 ### 5V-to-2.5V Precision LDO Regulator in TSMC 0.18 μm CMOS
-*Sole developer · Nov – Dec 2026 · Cadence Virtuoso, Spectre 18.1, Mentor Calibre, TSMC 0.18 μm*  
+*Sole developer · Oct – Dec 2026 · Cadence Virtuoso, Spectre 18.1, Mentor Calibre, TSMC 0.18 μm*  
 *Undergraduate Thesis, Lanzhou University*
 
 Completed schematic design, analytical modeling, full-custom layout, and post-layout

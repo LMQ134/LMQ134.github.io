@@ -7,7 +7,7 @@ summary: "Built a 32-lane INT16 linear-layer accelerator for the KWT-1 Transform
 tags: ["ASIC", "AI Accelerator", "SystemVerilog", "RISC-V", "SMIC 40nm", "Synopsys DC"]
 ---
 
-**Core developer · Oct – Nov 2026 · SystemVerilog, C, Python, Synopsys VCS & Design Compiler, SMIC 40 nm**  
+**Core developer · Sep – Nov 2026 · SystemVerilog, C, Python, Synopsys VCS & Design Compiler, SMIC 40 nm**  
 **2026 National College Students Embedded Chip & System Design Competition — Chip Design Track**
 
 This project accelerates the first linear layer of the KWT-1 (Keyword Transformer)

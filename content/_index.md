@@ -44,7 +44,7 @@ School of Physics · Project 985 university<br>
 
 ## Selected Projects
 
-- **Oct – Nov 2026 — KWT-1 Feed-Forward ASIC Accelerator on E203 RISC-V SoC**  
+- **Sep – Nov 2026 — KWT-1 Feed-Forward ASIC Accelerator on E203 RISC-V SoC**  
   Designed a 32-lane INT16 linear-layer accelerator (`X[99,64] × W[64,256] + bias`)
   with 4-row tiling and 226 banked single-port SRAM macros, integrated into the
   Hummingbird E203 SoC in **SMIC 40 nm**. Replacing CPU MMIO with a custom NICE
@@ -65,7 +65,7 @@ School of Physics · Project 985 university<br>
   and cycles per MAC by **24.3% on 16×16 matrix multiplication**.
   [Details]({{< relref "/projects/mips-processor" >}})
 
-- **Nov – Dec 2026 — 5V-to-2.5V Precision LDO Regulator in TSMC 0.18 μm CMOS**  
+- **Oct – Dec 2026 — 5V-to-2.5V Precision LDO Regulator in TSMC 0.18 μm CMOS**  
   Undergraduate thesis covering circuit debugging, sizing, full-custom layout
   (**0.0177 mm²**), and **Mentor Calibre DRC/LVS/Antenna/xRC PEX** signoff in
   Cadence Virtuoso and Spectre 18.1. Deep N-well feedback matching keeps `VOUT`

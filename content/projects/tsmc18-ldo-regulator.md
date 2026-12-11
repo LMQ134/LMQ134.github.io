@@ -7,7 +7,7 @@ summary: "Undergraduate thesis in TSMC 0.18 μm CMOS (Cadence Virtuoso, Spectre,
 tags: ["Analog IC", "LDO", "Cadence Virtuoso", "Spectre", "Calibre PEX", "TSMC 0.18um"]
 ---
 
-**Sole developer · Nov – Dec 2026 · Cadence Virtuoso IC618, Spectre 18.1, Mentor Calibre, TSMC 0.18 μm (`tsmc18rf`)**  
+**Sole developer · Oct – Dec 2026 · Cadence Virtuoso IC618, Spectre 18.1, Mentor Calibre, TSMC 0.18 μm (`tsmc18rf`)**  
 **Undergraduate Thesis, Lanzhou University**
 
 This project covers the full transistor-level flow for a **5 V to 2.5 V low-dropout
