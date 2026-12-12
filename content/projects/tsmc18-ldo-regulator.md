@@ -47,13 +47,18 @@ schematic while keeping the topology intact:
    and recovering to 2.499 V in **0.843 ms** with zero overshoot once the short clears.
 
 <figure class="diagram-figure">
-  <img src="/images/tsmc18-ldo/virtuoso-schematic.png" alt="Cadence Virtuoso IC618 schematic of LDO_DESIGN/ldo_core" loading="lazy">
-  <figcaption><strong>Figure 2.</strong> Final transistor-level schematic (<code>LDO_DESIGN/ldo_core</code>) in Cadence Virtuoso IC618, passing <code>schCheck</code> with 0 errors and 0 warnings.</figcaption>
+  <img src="/images/tsmc18-ldo/schematic-ldo-core.svg" alt="Transistor-level schematic of the 5V-to-2.5V LDO core circuit" loading="lazy">
+  <figcaption><strong>Figure 2.</strong> Transistor-level schematic of the main LDO core (<code>ldo_core</code>): self-biased current reference (<code>R0 = 1.2 MΩ</code>), telescopic cascode error amplifier, PMOS pass transistor (<code>M19</code>), isolated deep N-well diode-connected feedback divider (<code>M20</code> with <code>B = S = vfb</code> matched 1:1 to <code>M4</code>), and output load (<code>CL = 1 μF, RESR = 1.6 Ω</code>).</figcaption>
+</figure>
+
+<figure class="diagram-figure">
+  <img src="/images/tsmc18-ldo/schematic-ldo-ocp.svg" alt="Transistor-level schematic of the over-current and short-circuit protection auxiliary clamp loop" loading="lazy">
+  <figcaption><strong>Figure 3.</strong> Over-current and short-circuit protection (OCP) auxiliary clamp loop (<code>ldo_ocp</code>): sense mirror <code>M_SNS</code> and single-pole RC filter (<code>R_SNS = 68 kΩ, C_SNS = 25 pF</code>) drive <code>M_N_OCP</code> and pull-up clamp <code>M_CLP</code> (<code>R_PU = 80 kΩ</code>) to restrict pass-device overdrive during hard shorts.</figcaption>
 </figure>
 
 <figure class="diagram-figure">
   <img src="/images/tsmc18-ldo/spectre-ocp-recovery.png" alt="Spectre 18.1 OCP hard-short fault injection and automatic recovery transient" loading="lazy">
-  <figcaption><strong>Figure 3.</strong> Over-current protection (OCP) transient under a 0.5 Ω hard short (40–120 μs): <code>vg_pass</code> clamps at 3.70 V to limit supply current, followed by a smooth 0.84 ms zero-overshoot recovery.</figcaption>
+  <figcaption><strong>Figure 4.</strong> Over-current protection (OCP) transient under a 0.5 Ω hard short (40–120 μs): <code>vg_pass</code> clamps at 3.70 V to limit supply current, followed by a smooth 0.84 ms zero-overshoot recovery.</figcaption>
 </figure>
 
 ## Physical Layout and Calibre Signoff
@@ -71,7 +76,7 @@ I built the full-custom layout of `ldo_core` in Virtuoso (`180.0 μm × 98.5 μm
 
 <figure class="diagram-figure">
   <img src="/images/tsmc18-ldo/virtuoso-layout.png" alt="Full-custom TSMC 0.18 um physical layout of ldo_core in Cadence Virtuoso" loading="lazy">
-  <figcaption><strong>Figure 4.</strong> Full-custom layout of <code>ldo_core</code> (180.0 μm × 98.5 μm, 0.01773 mm²) showing the 32-segment high-resistance poly resistor (left), unified N-well PMOS block and 20-finger pass device (top right), and closed DNW guard ring around <code>M20</code> (middle right).</figcaption>
+  <figcaption><strong>Figure 5.</strong> Full-custom layout of <code>ldo_core</code> (180.0 μm × 98.5 μm, 0.01773 mm²) showing the 32-segment high-resistance poly resistor (left), unified N-well PMOS block and 20-finger pass device (top right), and closed DNW guard ring around <code>M20</code> (middle right).</figcaption>
 </figure>
 
 All physical signoff checks ran cleanly in **Mentor Calibre v2019.3**:
@@ -103,7 +108,7 @@ Spectre 18.1 simulations at `TT, VDD = 5.0 V, 27 °C` with `CL = 1 μF, RESR = 1
 
 <figure class="diagram-figure">
   <img src="/images/tsmc18-ldo/calibre-pex-verify.png" alt="Pre-layout versus Calibre xRC PEX post-layout comparison across loop stability, PSRR, load-step transient, and dropout" loading="lazy">
-  <figcaption><strong>Figure 5.</strong> Pre-layout vs. Calibre xRC PEX post-layout verification (1,687 R + 551 C): (a) STB loop gain and phase, (b) PSRR across 10 Hz–10 MHz, (c) 0.1 ↔ 2.0 mA load-step transient, and (d) 2.0 mA dropout sweep.</figcaption>
+  <figcaption><strong>Figure 6.</strong> Pre-layout vs. Calibre xRC PEX post-layout verification (1,687 R + 551 C): (a) STB loop gain and phase, (b) PSRR across 10 Hz–10 MHz, (c) 0.1 ↔ 2.0 mA load-step transient, and (d) 2.0 mA dropout sweep.</figcaption>
 </figure>
 
 - **45-corner PVT sweep (`TT/FF/SS/FS/SF × −55/27/125 °C × 4.75/5.0/5.25 V`):** 100%
@@ -121,7 +126,7 @@ Spectre 18.1 simulations at `TT, VDD = 5.0 V, 27 °C` with `CL = 1 μF, RESR = 1
 
 <figure class="diagram-figure">
   <img src="/images/tsmc18-ldo/spectre-pvt-corners.png" alt="45-point PVT corner verification of output voltage, quiescent current, DC loop gain, and phase margin" loading="lazy">
-  <figcaption><strong>Figure 6.</strong> 45-point PVT corner sweep (5 process corners × −55/27/125 °C × 4.75/5.0/5.25 V): output voltage stays tightly centered at 2.499 V, I<sub>Q</sub> remains well below 50 μA, DC gain exceeds 80 dB, and phase margin stays above 80° across every corner.</figcaption>
+  <figcaption><strong>Figure 7.</strong> 45-point PVT corner sweep (5 process corners × −55/27/125 °C × 4.75/5.0/5.25 V): output voltage stays tightly centered at 2.499 V, I<sub>Q</sub> remains well below 50 μA, DC gain exceeds 80 dB, and phase margin stays above 80° across every corner.</figcaption>
 </figure>
 
 ## Front-End and Back-End Extensions
@@ -142,11 +147,21 @@ built and simulated two companion blocks in Virtuoso:
   from −55 °C to 125 °C.
 
 <figure class="diagram-figure">
+  <img src="/images/tsmc18-ldo/schematic-bg-ref.svg" alt="Transistor-level schematic of the high-order curvature-compensated bandgap reference" loading="lazy">
+  <figcaption><strong>Figure 8.</strong> Transistor-level schematic of the front-end curvature-compensated bandgap reference (<code>bg_ref_core</code>), combining a 1:8 PNP core (<code>Q1</code>/<code>Q2</code>), a PMOS-input two-stage op-amp, and second-order curvature compensation producing both first-order (<code>VREF_1ST</code>) and compensated (<code>VREF_HO</code>) outputs.</figcaption>
+</figure>
+
+<figure class="diagram-figure">
   <img src="/images/tsmc18-ldo/spectre-bandgap-ho.png" alt="High-order curvature-compensated bandgap reference temperature drift and PSRR" loading="lazy">
-  <figcaption><strong>Figure 7.</strong> Front-end curvature-compensated bandgap reference (Spectre 18.1): −55 °C to 125 °C drift drops from 3.72 mV (16.5 ppm/°C, first-order) to 0.22 mV (0.99 ppm/°C).</figcaption>
+  <figcaption><strong>Figure 9.</strong> Front-end curvature-compensated bandgap reference (Spectre 18.1): −55 °C to 125 °C drift drops from 3.72 mV (16.5 ppm/°C, first-order) to 0.22 mV (0.99 ppm/°C).</figcaption>
+</figure>
+
+<figure class="diagram-figure">
+  <img src="/images/tsmc18-ldo/schematic-buffer-3stage.svg" alt="Transistor-level schematic of the three-stage RNMC unity-gain output buffer" loading="lazy">
+  <figcaption><strong>Figure 10.</strong> Transistor-level schematic of the three-stage unity-gain output buffer (<code>buffer_3stage</code>) using reversed nested Miller compensation (RNMC) for 121.0 dB DC loop gain and 104.0° phase margin.</figcaption>
 </figure>
 
 <figure class="diagram-figure">
   <img src="/images/tsmc18-ldo/spectre-fullsys-mc.png" alt="Full cascaded Bandgap-LDO-Buffer temperature sweep and 1000-run Monte Carlo mismatch histogram" loading="lazy">
-  <figcaption><strong>Figure 8.</strong> Full cascaded system (Bandgap → LDO → 3-stage buffer) across −55 °C to 125 °C (left, 0.56 mV total drift) and 1,000-run Spectre Monte Carlo mismatch histogram (right, 100% pass, C<sub>pk</sub> = 5.35).</figcaption>
+  <figcaption><strong>Figure 11.</strong> Full cascaded system (Bandgap → LDO → 3-stage buffer) across −55 °C to 125 °C (left, 0.56 mV total drift) and 1,000-run Spectre Monte Carlo mismatch histogram (right, 100% pass, C<sub>pk</sub> = 5.35).</figcaption>
 </figure>
